@@ -25,6 +25,15 @@ def test_validation_catches_an_unsourced_value():
         an.validate(main, events, sent)
 
 
+def test_readme_role_table_matches_the_data(result):
+    readme = (an.ROOT / "README.md").read_text(encoding="utf-8")
+    labels = {"main_reason": "Main reason", "paying_for_ai": "Paying for AI", "not_cited": "Not mentioned",
+              "disputed": "Mixed messages", "one_of_several": "One of several reasons"}
+    for role, label in labels.items():
+        row = result["roles"].loc[an.AI_ROLES[role]]
+        assert f"| {label} | {row.jobs_cut:,.0f} | {row.share_pct:.0f}% |" in readme
+
+
 def test_annual_capex_adds_up(result):
     assert result["annual"].loc["Amazon", "2025"] == pytest.approx(131.8)
     assert result["annual"].loc["Alphabet", "2025"] == pytest.approx(91.4, abs=0.15)

@@ -118,12 +118,12 @@ jobs cut and what it is spending.
 | Company | Date | Jobs cut | Share of staff | AI's stated role | What the company said | 2026 capex |
 |---|---|---:|---:|---|---|---:|
 | Oracle | Jun 2026 | 21,000 | 13% | **Main reason** | AI adoption has led to staff reductions | $94bn |
-| Block | Feb 2026 | 4,000+ | about 40% | **Main reason** | AI tools can now do more | |
+| Block | Feb 2026 | 4,000+ | over 40% | **Main reason** | AI tools can now do more | |
 | Salesforce | 2025 | 4,000 | | **Main reason** | AI handles more support requests | |
-| Atlassian | Mar 2026 | 1,600 | 10% | **Main reason** | Shift to the "AI era" | |
 | Microsoft | Jul 2026 | 4,800 | 2.1% | **One of several** | AI among other reasons | $170bn |
 | Meta | May 2026 | 8,000 | 10% | **Paying for AI** | To "offset the other investments" | $140bn |
-| Cisco | May 2026 | under 4,000 | about 5% | **Paying for AI** | Investment in AI infrastructure | |
+| Cisco | May 2026 | under 4,000 | under 5% | **Paying for AI** | Moving investment to chips, optics, security and AI | |
+| Atlassian | Mar 2026 | 1,600 | 10% | **Paying for AI** | To "self-fund further investment in AI and enterprise sales" | |
 | Microsoft | Jul 2025 | 9,000 | | **Paying for AI** | Cost control as AI spending rose | $170bn |
 | Amazon | Oct 2025 | 14,000 | about 4% of corporate | **Mixed messages** | AI first, then "culture" | $220bn |
 | Amazon | Jan 2026 | 16,000 | | **Not mentioned** | Fewer layers, less bureaucracy | $220bn |
@@ -132,8 +132,8 @@ jobs cut and what it is spending.
 
 | AI's stated role | Jobs cut | Share |
 |---|---:|---:|
-| Main reason | 30,600 | 35% |
-| Paying for AI | 21,000 | 24% |
+| Main reason | 29,000 | 34% |
+| Paying for AI | 22,600 | 26% |
 | Not mentioned | 16,000 | 19% |
 | Mixed messages | 14,000 | 16% |
 | One of several reasons | 4,800 | 6% |
@@ -142,8 +142,8 @@ jobs cut and what it is spending.
 - **"Paying for AI" is not the same as AI doing the work.** The company cut jobs partly to fund spending.
 - Oracle's figure is the fall in headcount over a year, not one announcement.
 - Blank cells were not located, or the company is outside the capex data. Capex is the 2026 outlook for the whole company.
-- Sorting companies into roles is the author's judgement. Sources are in [`data/layoff_events.csv`](data/layoff_events.csv), where the
-  Salesforce, Atlassian and Cisco rows still need checking against an original source.
+- Sorting companies into roles is the author's judgement. Sources are in [`data/layoff_events.csv`](data/layoff_events.csv).
+  The Salesforce figure comes from news reports of a CEO interview, and its exact date still needs checking.
 
 ## 2. Capital expenditure
 
@@ -244,6 +244,7 @@ edit the CSV files when new reports appear.
 | `data/ai_layoffs_capex.csv` | Long format, one figure per row: layoffs, capex, cash flow, debt, asset lives, AI revenue |
 | `data/layoff_events.csv` | Company announcements: size, stated reason, AI's role, financial context |
 | `data/workforce_sentiment.csv` | Perceptions and outcomes for employed, unemployed and student groups |
+| `data/fact_checks.csv` | Log of figures compared with their original source, and the result |
 | `data/live_capex.csv` | Created by the capex updater |
 | `docs/live_layoffs.json` | Live layoff data, refreshed daily |
 
