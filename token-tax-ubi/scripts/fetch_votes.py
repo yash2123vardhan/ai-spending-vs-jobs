@@ -46,6 +46,7 @@ def get(path: str) -> pd.DataFrame:
 
 
 def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
     rows, chambers, cache = [], [], {}
     for law, cong, bill, signed in LAWS:
         for ch, name in (("H", "House"), ("S", "Senate")):

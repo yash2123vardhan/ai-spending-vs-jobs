@@ -1,9 +1,9 @@
-name: Fetch tax votes
+name: Fetch token tax project data
 on:
   workflow_dispatch:
   push:
     branches: [research/token-tax-ubi]
-    paths: [token-tax-ubi/scripts/fetch_votes.py]
+    paths: [token-tax-ubi/scripts/fetch_*.py]
 permissions:
   contents: write
 jobs:
@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas
+      - run: python token-tax-ubi/scripts/fetch_wealth.py
       - run: python token-tax-ubi/scripts/fetch_votes.py
       - name: Commit if the data changed
         run: |
@@ -23,6 +24,6 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "Yash Vardhan"
           git config user.email "119387028+yash2123vardhan@users.noreply.github.com"
-          TZ=America/Chicago git commit -m "Add party votes on past tax laws (automated run)"
+          TZ=America/Chicago git commit -m "Add party votes and wealth data (automated run)"
           git pull --rebase
           git push
