@@ -79,7 +79,7 @@ exposed jobs before and after ChatGPT, but other shocks came at the same time.
 Updated 2026-12-28.
 <!-- LIVE:END -->
 
-**[Open the live counter](https://yash2123vardhan.github.io/ai-spending-vs-jobs/)** to see it tick and to search company notices.
+**[Open the live counter](https://yash2123vardhan.notion.site/portfolio)** on Yash's portfolio to see it tick and to search company notices.
 
 Nobody publishes US layoffs as they happen, so the running total is an estimate: official months from the Bureau of
 Labor Statistics, then the latest month's pace. It counts every layoff for any cause, so it is far
@@ -290,8 +290,9 @@ data/  docs/  research/  scripts/  notebooks/  output/  tests/  .github/workflow
 
 ## Limitations
 
-- **Many figures are second-hand.** Most capex rows come from sites that compile SEC filings. Check anything marked
-  `secondary` before citing it.
+- **Some figures are still second-hand.** Quarterly capex and free cash flow for Microsoft, Alphabet, Amazon and Meta, and Oracle's capex, now
+  come from SEC filings. About 23% of the figures in `data/ai_layoffs_capex.csv` do not, mainly 2026 outlooks, asset lives, bonds and xAI.
+  Check anything marked `secondary` before citing it.
 - **Capex definitions differ.** 2026 figures for Microsoft and Meta include finance leases and earlier years do not, so
   their 2026 growth is overstated.
 - **No company reports AI-only capex.** The AI share is an estimate, and it drives the hurdle.

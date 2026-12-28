@@ -42,8 +42,18 @@ def test_lasting_savings_in_readme(result):
         assert f"{o.loc[company, 'lasting_offset_pct']:.0f}% at {company}" in readme
 
 
+def test_big_five_capex_comes_from_sec_filings():
+    main = an.load()[0]
+    q = main[(main.metric == "capex_cash_ppe") & main.entity.isin(an.BIG_FIVE) & main.value.notna()]
+    assert q.source_url.str.startswith("https://data.sec.gov/").all() and (q.source_tier == "primary").all()
+    # Calendar-year totals printed in the 10-K filings, $bn
+    for company, year, total in (("Alphabet", 2025, 91.447), ("Amazon", 2025, 131.819), ("Meta", 2025, 69.691), ("Alphabet", 2024, 52.535)):
+        got = q[(q.entity == company) & q.period.str.startswith(str(year))].value.sum()
+        assert got == pytest.approx(total, abs=0.002)
+
+
 def test_annual_capex_adds_up(result):
-    assert result["annual"].loc["Amazon", "2025"] == pytest.approx(131.8)
+    assert result["annual"].loc["Amazon", "2025"] == pytest.approx(131.819)
     assert result["annual"].loc["Alphabet", "2025"] == pytest.approx(91.4, abs=0.15)
 
 
