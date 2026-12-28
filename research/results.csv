@@ -1,0 +1,16 @@
+kind,test,change_pct,low,high,p_value,log_estimate,std_error,detectable_fall_pct,young_records
+Main,"Hires from non-employment, ages 22-25",-7.7813,-21.2645,8.0108,0.3152,-0.081,0.0806,-20.2132,8862
+Secondary,"All hires, including moves between employers",-5.9222,-17.229,6.9291,0.3501,-0.061,0.0653,-16.7165,13026
+Secondary,Employment,-9.9903,-14.1176,-5.6646,0.0,-0.1053,0.0239,-6.4857,254723
+Secondary,Leaving work,-15.7371,-27.9362,-1.4729,0.0319,-0.1712,0.0798,-20.0217,8773
+Check,Placebo date: December 2021,-1.9442,-19.8383,19.9444,0.8485,-0.0196,0.1028,-25.0122,4330
+Check,Placebo group: ages 50-64 against 35-49,-5.2391,-16.8551,7.9997,0.4199,-0.0538,0.0667,-17.0404,19573
+Check,Without computer occupations,-7.8282,-21.6789,8.4719,0.3265,-0.0815,0.0831,-20.7549,8664
+Check,Without 2020 and 2021,-3.9844,-23.6455,20.7393,0.728,-0.0407,0.1169,-27.9146,5859
+Check,Only within broad occupation groups,18.1317,-10.2389,55.4694,0.2344,0.1666,0.1401,-32.4536,8862
+Check,"Exposure as a score, per standard deviation",-7.6988,-13.4881,-1.5222,0.0153,-0.0801,0.033,-8.8383,8862
+Check,"Human-rated exposure, per standard deviation",-7.0601,-12.394,-1.4014,0.0152,-0.0732,0.0302,-8.0968,8862
+Check,Ages 22-27,-5.1643,-17.139,8.5409,0.4413,-0.053,0.0689,-17.5378,12274
+Added later,"Score, placebo date: December 2021",-4.7852,-12.9687,4.1678,0.2849,-0.049,0.0459,-12.0483,4330
+Added later,"Score, only within broad occupation groups",0.5337,-14.0092,17.5362,0.9468,0.0053,0.0797,-20.006,8862
+Added later,"Score, without 2020 and 2021",-4.5446,-13.098,4.8508,0.3315,-0.0465,0.0479,-12.5509,5859

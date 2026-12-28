@@ -1,0 +1,26 @@
+name: Fetch CPS hiring data
+on:   # started by hand; run scripts/hiring_test.py afterwards and update research/README.md
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest   # free in public repositories
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_cps.py
+      - run: python scripts/fetch_cps.py
+      - name: Commit if the data changed
+        run: |
+          git add data/cps
+          git diff --cached --quiet && exit 0
+          git config user.name "Yash Vardhan"
+          git config user.email "119387028+yash2123vardhan@users.noreply.github.com"
+          TZ=America/Chicago git commit -m "Update hiring counts from the CPS (automated run)"
+          git pull --rebase
+          git push

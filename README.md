@@ -19,12 +19,14 @@ ten large layoffs, companies named AI as the main reason for only about a third 
 |---|---|---|
 | Revenue needed to justify AI spending | About **$518bn a year**, against a run-rate of about $131bn at OpenAI and Anthropic together | Depends on the assumptions: the range is $276bn to $967bn |
 | AI's share of announced US job cuts | Up from **1.7% in 2024 to 20.6%** in January-November 2026 | Solid arithmetic, but it counts what employers *say* |
+| Whether AI reduced hiring of 22-25s ([own test](research/README.md)) | **No clear effect:** -8%, with a 95% range from -21% to +8% | Planned in advance, but only a large fall could be detected |
 | The part AI played in ten large layoffs | **"Main reason" for 34% of the jobs,** "paying for AI" for 26%, and other or no role for 40% | A hand-picked list, sorted by judgement |
 
 **Found by others and brought together here:** AI-exposed workers are finding jobs more slowly, while there is no clear link to more of them losing
 jobs (Cleveland Fed, Dallas Fed). So the clearer risk so far is not being hired.
 
-**What this does not show:** that AI caused the layoffs. No test of cause and effect has been run here. That is the next step.
+**What this does not show:** that AI caused the layoffs, or that it has no effect on hiring. The hiring test compares exposed and less
+exposed jobs before and after ChatGPT, but other shocks came at the same time.
 
 ## Key findings
 
@@ -45,6 +47,9 @@ jobs (Cleveland Fed, Dallas Fed). So the clearer risk so far is not being hired.
    technology will make their job obsolete, while 1% of laid-off workers name AI as the main reason.
    But in the occupations most exposed to AI, job-finding rates fell about 6 points more than in the
    least exposed.
+6. **This project's own test finds no clear fall in entry-level hiring.** It links people across months in a public survey to see who was
+   just hired. Employment of 22-25s in AI-exposed jobs fell about 10% relative to others, but the hiring change (-8%) could be
+   zero. [Read the study](research/README.md).
 
 ## Live layoff counter
 
@@ -244,6 +249,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/analysis.py          # results and charts in output/
 python scripts/analysis.py --check  # validate the data only
+python scripts/hiring_test.py       # the entry-level hiring study
 python -m pytest                    # tests
 ```
 
@@ -266,6 +272,8 @@ edit the CSV files when new reports appear.
 | `data/layoff_events.csv` | Company announcements: size, stated reason, AI's role, financial context |
 | `data/workforce_sentiment.csv` | Perceptions and outcomes for employed, unemployed and student groups |
 | `data/fact_checks.csv` | Log of figures compared with their original source, and the result |
+| `data/cps/` | Counts of workers and hires by occupation, age and year from the Current Population Survey, with AI exposure scores |
+| `research/` | The entry-level hiring study: plan, results and chart |
 | `data/live_capex.csv` | Created by the capex updater |
 | `data/daily_log.csv` | One row per day: what each live source said on that date |
 | `docs/live_layoffs.json` | Live layoff data, refreshed daily |
@@ -277,7 +285,7 @@ Every figure has a source, date and link, plus two labels:
 - **`source_tier`**: `primary` if it comes from the organisation itself, `secondary` if through another publication.
 
 ```text
-data/  docs/  scripts/  notebooks/  output/  tests/  .github/workflows/
+data/  docs/  research/  scripts/  notebooks/  output/  tests/  .github/workflows/
 ```
 
 ## Limitations
