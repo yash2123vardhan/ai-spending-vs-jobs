@@ -8,6 +8,24 @@ and whether people's fears match the evidence.
 
 ![AI-cited layoffs and capital expenditure by quarter](output/01_layoffs_vs_capex.png)
 
+## What did I find?
+
+**In one sentence:** the AI build-out needs about four times the revenue its two largest model developers earn today, and in large
+layoffs companies often present AI as something they are paying for, not as something that already does the work.
+
+**Worked out in this project**
+
+| Finding | Result | How sure? |
+|---|---|---|
+| Revenue needed to justify AI spending | About **$518bn a year**, against a run-rate of about $131bn at OpenAI and Anthropic together | Depends on the assumptions: the range is $276bn to $967bn |
+| AI's share of announced US job cuts | Up from **1.7% in 2024 to 20.6%** in January-November 2026 | Solid arithmetic, but it counts what employers *say* |
+| The part AI played in ten large layoffs | "Main reason" for 34% of the jobs, **"paying for AI" for 26%** | A hand-picked list, sorted by judgement |
+
+**Found by others and brought together here:** AI-exposed workers are finding jobs more slowly, while there is no clear link to more of them losing
+jobs (Cleveland Fed, Dallas Fed). So the clearer risk so far is not being hired.
+
+**What this does not show:** that AI caused the layoffs. No test of cause and effect has been run here. That is the next step.
+
 ## Key findings
 
 1. **AI is cited in far more job cuts, but not in most of them.** US employers cited AI in 142,393
