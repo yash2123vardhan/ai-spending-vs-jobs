@@ -28,7 +28,13 @@ and whether people's fears match the evidence.
 ## Live layoff counter
 
 <!-- LIVE:START -->
-Waiting for the first update.
+| Live count | People | Data through |
+|---|---:|---|
+| US layoffs in 2026, all causes *(estimate)* | about 20,060,000 | Oct 2026 official, then projected |
+| US layoffs in the latest official month | 1,567,000 | Oct 2026 |
+| US job cuts where the employer cited AI, 2026 | 142,393 | Nov 2026 |
+
+Updated 2026-12-28.
 <!-- LIVE:END -->
 
 **[Open the live counter](https://yash2123vardhan.github.io/ai-spending-vs-jobs/)** to see it tick and to search company notices.
