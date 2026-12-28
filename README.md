@@ -230,7 +230,7 @@ The notebook needs Jupyter as well (`pip install jupyter`).
 
 ## Live updates
 
-Layoff data refreshes daily with no setup. A second GitHub Action runs every Monday. It fetches quarterly capex for Microsoft, Alphabet, Amazon, Meta and Oracle
+Layoff data refreshes daily with no setup. Each day also adds one row to `data/daily_log.csv`, so releases and revisions can be traced. A second GitHub Action runs every Monday. It fetches quarterly capex for Microsoft, Alphabet, Amazon, Meta and Oracle
 from the SEC, runs the tests, redraws the charts and commits any change. To switch it on, add a repository secret
 named `SEC_USER_AGENT` with a name and contact email, which the SEC asks for.
 
@@ -246,6 +246,7 @@ edit the CSV files when new reports appear.
 | `data/workforce_sentiment.csv` | Perceptions and outcomes for employed, unemployed and student groups |
 | `data/fact_checks.csv` | Log of figures compared with their original source, and the result |
 | `data/live_capex.csv` | Created by the capex updater |
+| `data/daily_log.csv` | One row per day: what each live source said on that date |
 | `docs/live_layoffs.json` | Live layoff data, refreshed daily |
 
 Every figure has a source, date and link, plus two labels:

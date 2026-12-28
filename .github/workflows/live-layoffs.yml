@@ -1,7 +1,8 @@
 name: Live layoffs
 on:
-  schedule:
-    - cron: "23 2 * * *"   # daily, 02:23 UTC
+  schedule:   # morning and afternoon in Chicago; the second run is a backup if GitHub skips the first
+    - cron: "23 15 * * *"
+    - cron: "23 21 * * *"
   workflow_dispatch:
   push:
     paths: [scripts/update_layoffs.py, .github/workflows/live-layoffs.yml]
@@ -20,12 +21,13 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python scripts/update_layoffs.py
+      - run: python scripts/daily_log.py
       - name: Commit if anything changed
         run: |
-          git add docs/live_layoffs.json README.md
+          git add data/daily_log.csv docs/live_layoffs.json README.md
           git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update live layoff data"
+          git config user.name "Yash Vardhan"
+          git config user.email "119387028+yash2123vardhan@users.noreply.github.com"
+          TZ=America/Chicago git commit -m "Update live layoff data (automated daily run)"
           git pull --rebase
           git push
