@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count hires in the Current Population Survey (CPS) by month, age group and occupation.
+"""Count hires in the Current Population Survey (CPS) by year, age group and occupation.
 
     python scripts/fetch_cps.py            # downloads about 9 GB, one month at a time
 
@@ -22,7 +22,6 @@ import pandas as pd
 OUT = Path(__file__).resolve().parents[1] / "data" / "cps"
 URL = "https://www2.census.gov/programs-surveys/cps/datasets/{y}/basic/{m}{yy:02d}pub.csv"
 CODES = "https://www2.census.gov/programs-surveys/cps/datasets/2026/basic/cps_occupation_codes.csv"
-CROSSWALK = "https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-occupation-code-list-and-crosswalk.xlsx"
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 KEY = ["hrhhid", "hrhhid2", "pulineno"]
 COLS = KEY + ["hrmis", "prtage", "pesex", "pemlr", "prpertyp", "pwsswgt", "puiodp1"]
@@ -71,10 +70,10 @@ def read(y: int, m: int) -> pd.DataFrame | None:
         raise
     want = set(COLS) | {"ptio1ocd", "peio1ocd"}
     return tidy(pd.read_csv(io.BytesIO(raw), usecols=lambda c: c.lower() in want,
-                            dtype=lambda_str(raw), low_memory=False))
+                            dtype=id_types(raw), low_memory=False))
 
 
-def lambda_str(raw: bytes) -> dict[str, type]:
+def id_types(raw: bytes) -> dict[str, type]:
     """Household identifiers must stay text: they are too long for numbers."""
     head = raw[: raw.index(b"\n")].decode("utf-8-sig").strip().split(",")
     return {c: str for c in head if c.lower() in ("hrhhid", "hrhhid2")}
@@ -113,14 +112,30 @@ def cells(now: pd.DataFrame, before: pd.DataFrame | None) -> tuple[pd.DataFrame,
     return pd.concat(parts), info
 
 
+def occupations(raw: bytes) -> pd.DataFrame:
+    """Census occupation codes with the SOC codes each one covers, joined by spaces."""
+    df = pd.read_csv(io.BytesIO(raw), dtype=str, encoding="utf-8-sig").fillna("")
+    df.columns = ["row", "occ", "soc", "title"]
+    rows = []
+    for r in df.itertuples():
+        if r.row == "detail":
+            rows.append({"occ": int(r.occ), "title": r.title.strip(), "listed": r.soc.strip(), "parts": []})
+        elif r.row == "combines-item" and rows:
+            rows[-1]["parts"].append(r.soc.strip())
+    return pd.DataFrame([{"occ": r["occ"], "title": r["title"], "group": r["listed"][:2],
+                          "soc": " ".join(r["parts"] or [r["listed"]])} for r in rows])
+
+
+def by_year(df: pd.DataFrame) -> pd.DataFrame:
+    """Add up months. Years run December to November, so each starts just after ChatGPT's anniversary."""
+    y, m = df.month.str[:4].astype(int), df.month.str[5:].astype(int)
+    df = df.assign(year=y + (m == 12)).groupby(["year", "age", "occ", "what"])[["n", "people"]].sum().reset_index()
+    return df.astype({"occ": int, "n": int}).assign(people=df.people.round(0).astype(int))
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "occupation_codes_raw.csv").write_bytes(download(CODES))
-    try:
-        for name, sheet in pd.read_excel(io.BytesIO(download(CROSSWALK)), sheet_name=None, header=None, dtype=str).items():
-            sheet.to_csv(OUT / f"crosswalk_{re_safe(name)}.csv", index=False, header=False)
-    except Exception as exc:
-        print("crosswalk not saved:", type(exc).__name__, exc)
+    occupations(download(CODES)).to_csv(OUT / "occupations.csv", index=False, lineterminator="\n")
     today = date.today()
     months = [(y, m) for y in range(START, today.year + 1) for m in range(1, 13) if (y, m) < (today.year, today.month)]
     out, log, before = [], [], None
@@ -140,15 +155,10 @@ def main() -> int:
             log.append({"month": f"{y}-{m:02d}", **info})
             print(log[-1], flush=True)
             before = now
-    df = pd.concat(out)[["month", "age", "occ", "what", "n", "people"]]
-    df["occ"], df["people"] = df.occ.astype(int), df.people.round(0).astype(int)
+    df = by_year(pd.concat(out))
     df.to_csv(OUT / "cells.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     pd.DataFrame(log).to_csv(OUT / "months.csv", index=False)
     return 0
-
-
-def re_safe(name: str) -> str:
-    return "".join(ch if ch.isalnum() else "_" for ch in name).strip("_").lower()
 
 
 if __name__ == "__main__":

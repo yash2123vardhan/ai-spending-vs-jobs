@@ -1,9 +1,6 @@
 name: Fetch CPS hiring data
-on:
+on:   # started by hand; run scripts/hiring_test.py afterwards and update research/README.md
   workflow_dispatch:
-  push:
-    branches: [research/entry-level-hiring]
-    paths: [scripts/fetch_cps.py, .github/workflows/cps.yml]
 permissions:
   contents: write
 jobs:
@@ -15,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt openpyxl
+      - run: pip install -r requirements.txt
       - run: python -m pytest -q tests/test_cps.py
       - run: python scripts/fetch_cps.py
       - name: Commit if the data changed

@@ -60,3 +60,10 @@ just been hired, so the hiring question can be tested with public data.
 - This cannot prove that AI is the cause. Other shocks after 2022 may have hit the same occupations.
 - Few young hires are observed in any one occupation, so estimates will be imprecise.
 - Linking misses people who move home, and young people move often.
+
+## Changes after the plan was saved
+
+- **Three tests added after seeing the results.** The two score checks showed a fall while the main test did not. The score was therefore also
+  tested with the placebo date, without 2020 and 2021, and within broad occupation groups. They are labelled "Added later".
+- **Hires start in February 2020,** because January 2020 has no earlier month to link to. The same applies to November 2025, after the missing October.
+- Nothing else changed. The main test and the decision rule are as planned.
