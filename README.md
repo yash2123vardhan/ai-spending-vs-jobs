@@ -40,26 +40,63 @@ Updated 2026-12-28.
 **[Open the live counter](https://yash2123vardhan.github.io/ai-spending-vs-jobs/)** to see it tick and to search company notices.
 
 Nobody publishes US layoffs as they happen, so the running total is an estimate: official months from the Bureau of
-Labor Statistics, then the latest month's pace. Company names come from California, whose notices are updated twice a week.
-Texas is left out because its open data stopped updating in mid-2026.
+Labor Statistics, then the latest month's pace. It covers all causes, not only AI. Company names come from the layoff
+notices employers file in Texas and Oregon. Other states are missing: California, for one, blocks automated downloads.
 Everything runs on free services with no key, account or payment card.
 
 ## 1. Layoffs
 
-| | 2024 | 2025 | Jan-Nov 2026 |
-|---|---:|---:|---:|
-| All announced US cuts | 761,358 | 1,206,374 | 692,510 |
-| Technology sector | 133,988 | 154,445 | 178,450 |
-| Cuts citing AI | 12,742 | 54,836 | 142,393 |
-| AI share of all cuts | 1.7% | 4.5% | 20.6% |
+**Announced US job cuts, in jobs.** An announced cut is a plan an employer makes public. It may take months to happen.
 
-[`data/layoff_events.csv`](data/layoff_events.csv) sets what ten company announcements said beside the
-finances. Three patterns appear, and the labels are the author's judgement:
+| Jobs cut in the US | 2024 | 2025 | Jan-Nov 2025 | Jan-Nov 2026 | Change, Jan-Nov |
+|---|---:|---:|---:|---:|---:|
+| **All employers, any reason** | 761,358 | 1,206,374 | 1,170,821 | 692,510 | -41% |
+| **Technology companies, any reason** | 133,988 | 154,445 | 153,536 | 178,450 | +16% |
+| **All employers, AI given as the reason** | 12,742 | 54,836 | 54,694 | 142,393 | +160% |
+| **AI-reason cuts as a share of all cuts** | 1.7% | 4.5% | 4.7% | 20.6% | |
 
-- **Moving money to capex:** Meta said its 10% cut helps "offset the other investments".
-- **AI doing the work:** Block cut about 40% of staff and pointed to AI tools.
-- **Restructuring or overhiring:** Amazon's chief executive said its October 2025 cut was about culture and
-  "not even really AI-driven".
+Source: Challenger, Gray & Christmas, reports for [December 2025](https://www.challengergray.com/wp-content/uploads/2026/01/Challenger-Report-December-2025.pdf)
+and [November 2026](https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf).
+December 2026 is not out yet, so 2026 is compared with the same eleven months of 2025. Technology and AI rows overlap.
+
+**How the AI number is counted**
+
+1. An employer announces a cut and gives a reason.
+2. Challenger records the cut under that reason. If the employer names AI, it goes under AI.
+3. This project uses those totals. It does not estimate or adjust them.
+
+The 2024 figure is not printed directly in the reports used here. It is Challenger's total since 2023, less the other years:
+71,825 - 54,836 (2025) - 4,247 (2023) = 12,742. The share is AI-reason cuts divided by all cuts: 142,393 / 692,510 = 20.6%.
+
+So the number shows **what employers say**, not how many jobs AI has replaced.
+
+**AI-reason cuts by quarter**
+
+| Period | Jobs | Share of all cuts |
+|---|---:|---:|
+| 2024, first nine months | 12,742 | 2.1% |
+| 2024 Q4 | 0 | 0.0% |
+| 2025, first half | 75 | 0.0% |
+| 2025 Q3 | 17,300 | 8.6% |
+| 2025 Q4 | 37,461 | 14.4% |
+| 2026 Q1 | 27,645 | 12.7% |
+| 2026 Q2 | 74,098 | 32.8% |
+| 2026 Q3 | 18,393 | 14.2% |
+| 2026 October-November | 22,257 | 18.7% |
+
+**What individual companies said**
+
+| Company | Date | Jobs cut | Share of staff | Reason the company gave | This project's reading |
+|---|---|---:|---:|---|---|
+| Amazon | Oct 2025 | 14,000 | about 4% of corporate | Culture; "not even really AI-driven" | Restructuring |
+| Amazon | Jan 2026 | 16,000 | not located | Fewer layers and less bureaucracy | Restructuring |
+| Block | Feb 2026 | 4,000+ | about 40% | What AI tools can now do | AI doing the work |
+| Meta | May 2026 | 8,000 | 10% | To "offset the other investments" | Moving money to capex |
+| Oracle | Jun 2026 | 21,000 | 13% | Adoption of AI in its operations | Mixed |
+| Microsoft | Jul 2026 | 4,800 | 2.1% | AI, among several reasons | Mixed |
+
+Oracle's figure is the fall in headcount over a year, not one announcement. The last column is the author's judgement.
+Sources, finances and four more announcements are in [`data/layoff_events.csv`](data/layoff_events.csv).
 
 **Why the AI count is uncertain**
 

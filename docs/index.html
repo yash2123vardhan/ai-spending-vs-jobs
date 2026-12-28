@@ -38,17 +38,17 @@ footer p{max-width:75ch}
   <div class="count" id="count" aria-live="off">…</div>
   <p class="muted" id="basis">Loading the latest data.</p>
   <dl id="facts"></dl>
-  <h2>Latest company notices in California</h2>
-  <p class="muted" id="caBasis"></p>
-  <label><span class="muted">Search company or county</span><br><input id="q" type="search" autocomplete="off"></label>
-  <div class="scroll" tabindex="0" role="region" aria-label="California layoff notices">
-    <table><thead><tr><th>Company</th><th>Jobs</th><th>County</th><th>Filed</th><th>Takes effect</th><th>Type</th></tr></thead><tbody id="rows"></tbody></table>
+  <h2>Newest company layoff notices</h2>
+  <p class="muted" id="listBasis"></p>
+  <label><span class="muted">Search company, city or state</span><br><input id="q" type="search" autocomplete="off"></label>
+  <div class="scroll" tabindex="0" role="region" aria-label="Company layoff notices">
+    <table><thead><tr><th>Company</th><th>Jobs</th><th>City</th><th>State</th><th>Filed</th><th>Takes effect</th></tr></thead><tbody id="rows"></tbody></table>
   </div>
   <p class="muted" id="shown" role="status"></p>
   <footer>
     <p id="warn"></p>
     <p><strong>How the counter works.</strong> Nobody publishes US layoffs as they happen. The counter adds the official months for this year, then keeps counting at the pace of the latest official month. It covers all causes, not only AI, and is corrected when new official data arrives.</p>
-    <p>Sources: <a href="https://www.bls.gov/jlt/">Bureau of Labor Statistics, JOLTS</a> (monthly, preliminary); <a href="https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN">California EDD WARN report</a> (updated Tuesdays and Thursdays); <a id="aiSrc" href="https://www.challengergray.com/">Challenger, Gray &amp; Christmas</a> (AI-cited cuts, added by hand). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
+    <p>Sources: <a href="https://www.bls.gov/jlt/">Bureau of Labor Statistics, JOLTS</a> (monthly, preliminary); <a href="https://www.twc.texas.gov/data-reports/warn-notice">Texas Workforce Commission</a> and <a href="https://ccwd.hecc.oregon.gov/Layoff/WARN">Oregon HECC</a> (company notices, checked daily); <a id="aiSrc" href="https://www.challengergray.com/">Challenger, Gray &amp; Christmas</a> (AI-cited cuts, added by hand). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
     <p id="updated"></p>
   </footer>
 </main>
@@ -92,19 +92,21 @@ function startCounter(us) {
   fact(`US layoffs in ${month(latest)}`, fmt(months[latest]), "Latest official month");
 }
 
-function showNotices(ca) {
-  $("caBasis").textContent = `Employers must usually give 60 days' notice of a large layoff or closure. ${fmt(ca.total_notices)} notices covering ${fmt(ca.total_jobs)} jobs, ${day(ca.first)} to ${day(ca.last)}.`;
+function showNotices(states) {
+  const names = Object.keys(states);
+  const all = names.flatMap(k => states[k].notices.map(n => ({...n, state: k}))).sort((a, b) => b.noticed.localeCompare(a.noticed));
+  $("listBasis").textContent = `Large employers must usually give 60 days' notice of a mass layoff or closure. Covers ${names.join(" and ")} only, because most other states offer no feed this project can use. Causes are not given.`;
   const draw = () => {
     const q = $("q").value.trim().toLowerCase();
-    const hits = ca.notices.filter(n => (n.company + " " + n.county).toLowerCase().includes(q));
+    const hits = all.filter(n => `${n.company} ${n.place} ${n.state}`.toLowerCase().includes(q));
     $("rows").replaceChildren(...hits.map(n => {
       const tr = document.createElement("tr");
-      for (const c of [n.company, fmt(n.jobs), n.county, day(n.noticed), day(n.effective), n.type]) {
+      for (const c of [n.company, fmt(n.jobs), n.place, n.state, day(n.noticed), day(n.effective)]) {
         const td = document.createElement("td"); td.textContent = c; tr.append(td);
       }
       return tr;
     }));
-    $("shown").textContent = hits.length ? `Showing ${hits.length} of the ${ca.notices.length} newest notices.` : "No matching notices.";
+    $("shown").textContent = hits.length ? `Showing ${hits.length} of ${all.length} notices.` : "No matching notices.";
   };
   $("q").addEventListener("input", draw); draw();
 }
@@ -113,10 +115,11 @@ load().then(d => {
   if (d.us) startCounter(d.us); else { $("count").textContent = "Unavailable"; $("basis").textContent = "The official monthly data has not loaded yet."; }
   fact(`US job cuts citing AI in ${d.ai.year}`, fmt(d.ai.count), `Announced through ${month(d.ai.through)}`);
   $("aiSrc").href = d.ai.source_url;
-  if (d.california) { fact("Jobs in California notices", fmt(d.california.total_jobs), `Since ${day(d.california.first)}`); showNotices(d.california); }
-  else $("caBasis").textContent = "California notices have not loaded yet.";
-  const bad = Object.keys(d.errors || {}).map(k => ({us: "national figures", california: "California notices"})[k]);
-  if (bad.length) $("warn").textContent = `The last update could not refresh the ${bad.join(" or the ")}, so older data is shown.`;
+  const states = d.states || {};
+  for (const k in states) if (states[k].complete) fact(`Jobs in ${k} notices, ${states[k].year}`, fmt(states[k].total_jobs), `${fmt(states[k].total_notices)} notices, latest ${day(states[k].last)}`);
+  if (Object.keys(states).length) showNotices(states); else $("listBasis").textContent = "Company notices have not loaded yet.";
+  const bad = Object.keys(d.errors || {});
+  if (bad.length) $("warn").textContent = `The last update could not refresh: ${bad.join(", ")}. For these, older data is shown where available.`;
   $("updated").textContent = `Data last changed ${d.updated.replace("T", " ").replace("Z", " UTC")}.`;
 }).catch(() => { $("count").textContent = "Unavailable"; $("basis").textContent = "The data could not be loaded. Try again in a few minutes."; });
 </script>
