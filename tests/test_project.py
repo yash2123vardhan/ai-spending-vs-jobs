@@ -1,0 +1,64 @@
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import analysis as an
+import update_data as up
+
+
+@pytest.fixture(scope="module")
+def result():
+    return an.run()
+
+
+def test_data_is_valid():
+    assert an.validate(*an.load())
+
+
+def test_validation_catches_an_unsourced_value():
+    main, events, sent = an.load()
+    main.loc[0, "source_url"] = None
+    with pytest.raises(ValueError, match="source link"):
+        an.validate(main, events, sent)
+
+
+def test_annual_capex_adds_up(result):
+    assert result["annual"].loc["Amazon", "2025"] == pytest.approx(131.8)
+    assert result["annual"].loc["Alphabet", "2025"] == pytest.approx(91.4, abs=0.15)
+
+
+def test_hurdle_by_hand():
+    a = replace(an.ASSUMPTIONS, roic=0.10, margin=0.25, tax_rate=0.20)
+    revenue, floor = an.required_revenue({"net": 800, "depreciation": 50}, a)
+    assert revenue == pytest.approx(400) and not floor  # EBIT 100 / 0.25
+
+
+def test_hurdle_covers_depreciation():
+    a = replace(an.ASSUMPTIONS, roic=0.10, margin=0.50, tax_rate=0.20)
+    assert an.required_revenue({"net": 800, "depreciation": 150}, a) == (pytest.approx(250), True)
+
+
+def test_capital_base_one_vintage():
+    import pandas as pd
+    a = replace(an.ASSUMPTIONS, short_lived_share=0.5, short_life=5, long_life=20)
+    cap = an.capital_base(pd.Series({2026: 100.0}), a)
+    assert cap["net"] == pytest.approx(50 * 0.9 + 50 * 0.975)
+    assert cap["depreciation"] == pytest.approx(12.5)
+
+
+def test_hurdle_moves_the_right_way(result):
+    g = result["grid"]
+    assert (g.diff().dropna() > 0).all().all()
+    assert (g.diff(axis=1).iloc[:, 1:] < 0).all().all()
+
+
+def test_sec_year_to_date_becomes_quarters():
+    f = lambda s, e, v, filed="2025-01-01": dict(start=s, end=e, val=v * 1e9, filed=filed)
+    payload = {"units": {"USD": [
+        f("2024-01-01", "2024-03-31", 10), f("2024-01-01", "2024-06-30", 25),
+        f("2024-01-01", "2024-09-30", 45), f("2024-01-01", "2024-12-31", 70),
+        f("2024-01-01", "2024-12-31", 71, "2026-01-01")]}}  # later restatement wins
+    assert up.quarterly(payload) == {"2024Q1": 10, "2024Q2": 15, "2024Q3": 20, "2024Q4": 26}
