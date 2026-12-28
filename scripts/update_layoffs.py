@@ -3,9 +3,9 @@
 
     python scripts/update_layoffs.py
 
-Both sources are free and need no key or account:
+The sources are free and need no key or account:
 - US layoffs, monthly: Bureau of Labor Statistics public API, version 1 (JOLTS)
-- Named company notices, twice a week: California EDD WARN report
+- Named company notices: Texas Workforce Commission files and Oregon's WARN list
 
 If a source fails, its last good data is kept and the error is recorded.
 The files change only when the data does.
@@ -18,7 +18,9 @@ import re
 import urllib.request
 from calendar import monthrange
 from datetime import date, datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 import openpyxl
 import pandas as pd
@@ -27,9 +29,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "live_layoffs.json"
 README = ROOT / "README.md"
 BLS_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/JTS000000000000000LDL"
-WARN_URL = "https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx"
+TEXAS_URL = "https://www.twc.texas.gov/data-reports/warn-notice"
+OREGON_URL = "https://ccwd.hecc.oregon.gov/Layoff/WARN"
 AGENT = "ai-spending-vs-jobs layoff tracker (open-source research project)"
-KEEP = 250  # newest notices to publish
+KEEP = 250  # newest notices to publish per state
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -62,53 +65,91 @@ def _day(value) -> str | None:
     return f"{m[3]}-{int(m[1]):02d}-{int(m[2]):02d}" if m else None
 
 
-def parse_warn(raw: bytes) -> dict:
-    """Notices from the 'Detailed WARN Report' sheet, newest first."""
-    book = openpyxl.load_workbook(io.BytesIO(raw), read_only=False, data_only=True)
-    sheet = next(book[n] for n in book.sheetnames if "detailed" in n.lower())
-    rows = [list(r) for r in sheet.iter_rows(values_only=True)]
+class Page(HTMLParser):
+    """Collect table rows and links from a plain HTML page."""
+
+    def __init__(self, html: str):
+        super().__init__()
+        self.rows, self.links, self._cell = [], [], None
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.rows.append([])
+        elif tag in ("td", "th") and self.rows:
+            self._cell = ""
+        elif tag == "a" and dict(attrs).get("href"):
+            self.links.append(dict(attrs)["href"])
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell += data
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self._cell is not None:
+            self.rows[-1].append(re.sub(r"\s+", " ", self._cell).strip())
+            self._cell = None
+
+
+def read_notices(rows: list[list], want: dict[str, tuple]) -> list[dict]:
+    """Find the header row by name, then read the rows under it, newest first."""
     clean = lambda c: re.sub(r"[^a-z]+", " ", str(c or "").lower()).strip()
-    want = {"county": "county", "noticed": "notice date", "processed": "processed", "effective": "effective",
-            "company": "company", "type": "layoff closure", "jobs": "employees"}
+    find = lambda heads, names: next((i for n in names for i, h in enumerate(heads) if n in h), None)
+    must = ("company", "jobs", "noticed")
     for top, row in enumerate(rows):
-        heads = [clean(c) for c in row]
-        col = {k: next((i for i, h in enumerate(heads) if v in h), None) for k, v in want.items()}
-        if None not in col.values():
+        col = {k: find([clean(c) for c in row], names) for k, names in want.items()}
+        if all(col[k] is not None for k in must):
             break
     else:
-        raise ValueError("WARN: header row not found; the file layout may have changed")
-    notices = []
+        raise ValueError(f"header row not found; first rows: {rows[:3]}")
+    out = []
     for row in rows[top + 1:]:
-        jobs, company = row[col["jobs"]], str(row[col["company"]] or "").strip()
-        jobs = str(jobs).replace(",", "").strip() if jobs is not None else ""
-        noticed = _day(row[col["noticed"]])
-        if not company or not noticed or not re.fullmatch(r"\d+(\.0)?", jobs):
-            continue
-        notices.append({"company": re.sub(r"\s+", " ", company), "jobs": int(float(jobs)),
-                        "county": re.sub(r"\s*County$", "", str(row[col["county"]] or "").strip()),
-                        "type": re.sub(r"\s+", " ", str(row[col["type"]] or "").strip()),
-                        "noticed": noticed, "processed": _day(row[col["processed"]]),
-                        "effective": _day(row[col["effective"]])})
-    if len(notices) < 5:
-        raise ValueError(f"WARN: only {len(notices)} readable rows")
-    total = sum(n["jobs"] for n in notices)
-    stated = _stated_total(book)
-    if stated and abs(total - stated) > 0.05 * stated:
-        raise ValueError(f"WARN: rows add to {total}, but the state's summary says {stated}")
-    notices.sort(key=lambda n: (n["processed"] or n["noticed"], n["jobs"]), reverse=True)
-    dates = [n["processed"] or n["noticed"] for n in notices]
-    return {"total_jobs": total, "total_notices": len(notices), "first": min(dates), "last": max(dates),
-            "notices": notices[:KEEP]}
+        cell = lambda k: row[col[k]] if col.get(k) is not None and col[k] < len(row) else None
+        text = lambda k: re.sub(r"\s+", " ", str(cell(k) or "")).strip()
+        jobs, noticed = text("jobs").replace(",", ""), _day(cell("noticed"))
+        if text("company") and noticed and re.fullmatch(r"\d+(\.0)?", jobs):
+            out.append({"company": text("company"), "jobs": int(float(jobs)), "place": text("place"),
+                        "noticed": noticed, "effective": _day(cell("effective"))})
+    if len(out) < 5:
+        raise ValueError(f"only {len(out)} readable rows")
+    return sorted(out, key=lambda n: (n["noticed"], n["jobs"]), reverse=True)
 
 
-def _stated_total(book) -> int | None:
-    for sheet in book:
-        if "summary" in sheet.title.lower() and "relocation" not in sheet.title.lower():
-            for row in sheet.iter_rows(values_only=True):
-                cells = [c for c in row if c is not None]
-                if len(cells) >= 2 and "employees affected" in str(cells[0]).lower():
-                    return int(float(str(cells[1]).replace(",", "")))
-    return None
+def texas(year: int) -> dict:
+    """This year's Texas file, or last year's until the new one has data."""
+    links = Page(download(TEXAS_URL).decode("utf-8", "replace")).links
+    error = None
+    for y in (year, year - 1):
+        for link in (l for l in links if str(y) in l and re.search(r"\.xlsx?($|\?)", l)):
+            try:
+                return {"complete": True, "year": y, "notices": parse_texas(download(urljoin(TEXAS_URL, link)))}
+            except ValueError as exc:
+                error = error or exc
+    raise ValueError(error or f"no {year} file found; links seen: {[l for l in links if 'warn' in l.lower()][:4]}")
+
+
+def parse_texas(raw: bytes) -> list[dict]:
+    book = openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
+    rows = [list(r) for r in book.worksheets[0].iter_rows(values_only=True)]
+    return read_notices(rows, {"company": ("job site", "company", "employer"), "jobs": ("total layoff", "number"),
+                               "place": ("city",), "noticed": ("notice date",), "effective": ("layoff date", "lay off date")})
+
+
+def oregon(year: int) -> dict:
+    """The newest page of Oregon's public list."""
+    return {"complete": False, "year": year, "notices": parse_oregon(download(OREGON_URL))}
+
+
+def parse_oregon(raw: bytes) -> list[dict]:
+    return read_notices(Page(raw.decode("utf-8", "replace")).rows,
+                        {"company": ("employer", "company"), "jobs": ("count",), "place": ("city",),
+                         "noticed": ("notification date", "notice date", "received date")})
+
+
+def state_record(found: dict) -> dict:
+    n = found.pop("notices")
+    return {**found, "total_jobs": sum(x["jobs"] for x in n), "total_notices": len(n),
+            "last": n[0]["noticed"], "notices": n[:KEEP]}
 
 
 def ai_cited() -> dict:
@@ -147,25 +188,35 @@ def readme_block(data: dict, now: datetime) -> str:
                      f"{nice(data['us']['latest_month'])} |")
     a = data["ai"]
     lines.append(f"| US job cuts where the employer cited AI, {a['year']} | {a['count']:,} | {nice(a['through'])} |")
-    if data.get("california"):
-        c = data["california"]
-        lines.append(f"| California layoff notices since {c['first']} | {c['total_jobs']:,} | {c['last']} |")
-        lines += ["", "**Newest California notices**", "", "| Company | Jobs | Filed | Takes effect |", "|---|---:|---|---|"]
-        for n in c["notices"][:10]:
+    states = data.get("states") or {}
+    for name, st in states.items():
+        if st["complete"]:
+            lines.append(f"| Jobs in {name} layoff notices filed in {st['year']} | {st['total_jobs']:,} | {st['last']} |")
+    newest = sorted(({**n, "state": k} for k, st in states.items() for n in st["notices"]),
+                    key=lambda n: n["noticed"], reverse=True)[:10]
+    if newest:
+        lines += ["", f"**Newest company notices ({' and '.join(states)})**", "",
+                  "| Company | Jobs | State | Filed |", "|---|---:|---|---|"]
+        for n in newest:
             name = n["company"].replace("|", "/").replace("<", "").replace("[", "(").replace("]", ")")
-            lines.append(f"| {name} | {n['jobs']:,} | {n['noticed']} | {n['effective'] or 'not given'} |")
+            lines.append(f"| {name} | {n['jobs']:,} | {n['state']} | {n['noticed']} |")
     return "\n".join(lines)
 
 
 def main() -> int:
     now = datetime.now(timezone.utc)
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    new = {"us": old.get("us"), "california": old.get("california"), "ai": ai_cited(), "errors": {}}
-    for key, url, parse in (("us", BLS_URL, parse_jolts), ("california", WARN_URL, parse_warn)):
+    new = {"us": old.get("us"), "states": dict(old.get("states") or {}), "ai": ai_cited(), "errors": {}}
+    jobs = {"US": lambda: parse_jolts(download(BLS_URL)), "Texas": lambda: state_record(texas(now.year)),
+            "Oregon": lambda: state_record(oregon(now.year))}
+    for key, job in jobs.items():
         try:
-            new[key] = parse(download(url))
+            if key == "US":
+                new["us"] = job()
+            else:
+                new["states"][key] = job()
         except Exception as exc:  # keep the last good data and say what broke
-            new["errors"][key] = f"{type(exc).__name__}: {exc}"[:200]
+            new["errors"][key] = f"{type(exc).__name__}: {exc}"[:300]
     for key, message in new["errors"].items():
         print(f"WARNING {key}: {message}")
     if {k: v for k, v in old.items() if k != "updated"} == new:
