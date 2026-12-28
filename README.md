@@ -34,6 +34,21 @@ and whether people's fears match the evidence.
 | US layoffs in the latest official month | 1,567,000 | Oct 2026 |
 | US job cuts where the employer cited AI, 2026 | 142,393 | Nov 2026 |
 
+**Newest company notices (Oregon)**
+
+| Company | Jobs | State | Filed |
+|---|---:|---|---|
+| Lululemon USA, Inc | 53 | Oregon | 2026-12-08 |
+| The Kroger Company | 4 | Oregon | 2026-12-03 |
+| Keystone RV Company | 353 | Oregon | 2026-12-01 |
+| Nile Calaroga, LLC | 80 | Oregon | 2026-11-30 |
+| Morrison Child and Family Services | 73 | Oregon | 2026-10-30 |
+| Endeavors, Inc. | 3 | Oregon | 2026-10-30 |
+| Northpointe Bank | 1 | Oregon | 2026-10-29 |
+| Pacific Source | 134 | Oregon | 2026-10-20 |
+| Rainforest Routes, LLC | 170 | Oregon | 2026-10-06 |
+| Kenco Logistics Services, LLC | 80 | Oregon | 2026-09-23 |
+
 Updated 2026-12-28.
 <!-- LIVE:END -->
 

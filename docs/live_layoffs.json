@@ -1,0 +1,202 @@
+{
+ "us": {
+  "months": {
+   "2024-01": 1641000,
+   "2024-02": 1692000,
+   "2024-03": 1647000,
+   "2024-04": 1548000,
+   "2024-05": 1747000,
+   "2024-06": 1497000,
+   "2024-07": 1711000,
+   "2024-08": 1683000,
+   "2024-09": 1780000,
+   "2024-10": 1650000,
+   "2024-11": 1831000,
+   "2024-12": 1689000,
+   "2025-01": 1738000,
+   "2025-02": 1867000,
+   "2025-03": 1595000,
+   "2025-04": 1818000,
+   "2025-05": 1671000,
+   "2025-06": 1843000,
+   "2025-07": 1772000,
+   "2025-08": 1832000,
+   "2025-09": 1816000,
+   "2025-10": 1891000,
+   "2025-11": 1660000,
+   "2025-12": 1666000,
+   "2026-01": 1660000,
+   "2026-02": 1714000,
+   "2026-03": 1884000,
+   "2026-04": 1667000,
+   "2026-05": 1761000,
+   "2026-06": 1785000,
+   "2026-07": 1702000,
+   "2026-08": 1768000,
+   "2026-09": 1657000,
+   "2026-10": 1567000
+  },
+  "latest_month": "2026-10"
+ },
+ "states": {
+  "Oregon": {
+   "complete": false,
+   "year": 2026,
+   "total_jobs": 1916,
+   "total_notices": 20,
+   "last": "2026-12-08",
+   "notices": [
+    {
+     "company": "Lululemon USA, Inc",
+     "jobs": 53,
+     "place": "Sumner, WA",
+     "noticed": "2026-12-08",
+     "effective": null
+    },
+    {
+     "company": "The Kroger Company",
+     "jobs": 4,
+     "place": "Cincinnati, OH",
+     "noticed": "2026-12-03",
+     "effective": null
+    },
+    {
+     "company": "Keystone RV Company",
+     "jobs": 353,
+     "place": "Goshen, IN",
+     "noticed": "2026-12-01",
+     "effective": null
+    },
+    {
+     "company": "Nile Calaroga, LLC",
+     "jobs": 80,
+     "place": "Sandpoint, ID",
+     "noticed": "2026-11-30",
+     "effective": null
+    },
+    {
+     "company": "Morrison Child and Family Services",
+     "jobs": 73,
+     "place": "Portland",
+     "noticed": "2026-10-30",
+     "effective": null
+    },
+    {
+     "company": "Endeavors, Inc.",
+     "jobs": 3,
+     "place": "San Antonio, TX",
+     "noticed": "2026-10-30",
+     "effective": null
+    },
+    {
+     "company": "Northpointe Bank",
+     "jobs": 1,
+     "place": "Grand Rapids, MI",
+     "noticed": "2026-10-29",
+     "effective": null
+    },
+    {
+     "company": "Pacific Source",
+     "jobs": 134,
+     "place": "Springfield",
+     "noticed": "2026-10-20",
+     "effective": null
+    },
+    {
+     "company": "Rainforest Routes, LLC",
+     "jobs": 170,
+     "place": "Tualitin",
+     "noticed": "2026-10-06",
+     "effective": null
+    },
+    {
+     "company": "Kenco Logistics Services, LLC",
+     "jobs": 80,
+     "place": "Chattanooga, TN",
+     "noticed": "2026-09-23",
+     "effective": null
+    },
+    {
+     "company": "Schneider Electric",
+     "jobs": 87,
+     "place": "Boston, MA",
+     "noticed": "2026-09-01",
+     "effective": null
+    },
+    {
+     "company": "Watterson Environmental Group, LLC Subsidiary J.R. Johnson, LLC",
+     "jobs": 55,
+     "place": "Schaumburg, IL",
+     "noticed": "2026-08-31",
+     "effective": null
+    },
+    {
+     "company": "Amentum",
+     "jobs": 74,
+     "place": "Chantilly, VA",
+     "noticed": "2026-08-25",
+     "effective": null
+    },
+    {
+     "company": "JeniusBank",
+     "jobs": 106,
+     "place": "New York, NY",
+     "noticed": "2026-08-10",
+     "effective": null
+    },
+    {
+     "company": "Impact Outsourcing Solutions, LLC",
+     "jobs": 62,
+     "place": "Griffin, GA",
+     "noticed": "2026-08-05",
+     "effective": null
+    },
+    {
+     "company": "Avamere Health Services, LLC",
+     "jobs": 129,
+     "place": "Tigard",
+     "noticed": "2026-08-03",
+     "effective": null
+    },
+    {
+     "company": "Bowtech, LLC",
+     "jobs": 35,
+     "place": "Eugene",
+     "noticed": "2026-07-31",
+     "effective": null
+    },
+    {
+     "company": "Daimler Truck North America, LLC",
+     "jobs": 387,
+     "place": "Portland",
+     "noticed": "2026-07-30",
+     "effective": null
+    },
+    {
+     "company": "Conduent Commercial Solutions, LLC",
+     "jobs": 17,
+     "place": "Florham Park, NJ",
+     "noticed": "2026-06-29",
+     "effective": null
+    },
+    {
+     "company": "Adventist Health Systems/West",
+     "jobs": 13,
+     "place": "Roseville, CA",
+     "noticed": "2026-06-24",
+     "effective": null
+    }
+   ]
+  }
+ },
+ "ai": {
+  "count": 142393,
+  "year": "2026",
+  "through": "2026-11",
+  "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
+ },
+ "errors": {
+  "Texas": "ValueError: no 2026 file found; links seen: []"
+ },
+ "updated": "2026-12-28T05:28Z"
+}
