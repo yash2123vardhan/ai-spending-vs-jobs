@@ -37,7 +37,7 @@ and whether people's fears match the evidence.
 
 **Newest company notices (Oregon and Texas)**
 
-| Company | Jobs | State | Filed |
+| Company | Jobs | Filed in | Date filed |
 |---|---:|---|---|
 | Lululemon USA, Inc | 53 | Oregon | 2026-12-08 |
 | Summit BHC Egypt, LLC-Great Oaks Recovery Center | 53 | Texas | 2026-12-08 |
@@ -56,7 +56,8 @@ Updated 2026-12-28.
 **[Open the live counter](https://yash2123vardhan.github.io/ai-spending-vs-jobs/)** to see it tick and to search company notices.
 
 Nobody publishes US layoffs as they happen, so the running total is an estimate: official months from the Bureau of
-Labor Statistics, then the latest month's pace. It covers all causes, not only AI. Company names come from the layoff
+Labor Statistics, then the latest month's pace. It counts every layoff for any cause, so it is far
+larger than the publicly announced cuts in section 1. Company names come from the layoff
 notices employers file in Texas and Oregon. Other states are missing: California, for one, blocks automated downloads.
 Everything runs on free services with no key, account or payment card.
 

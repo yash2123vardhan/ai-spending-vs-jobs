@@ -191,7 +191,7 @@ def readme_block(data: dict, now: datetime) -> str:
                     key=lambda n: n["noticed"], reverse=True)[:10]
     if newest:
         lines += ["", f"**Newest company notices ({' and '.join(states)})**", "",
-                  "| Company | Jobs | State | Filed |", "|---|---:|---|---|"]
+                  "| Company | Jobs | Filed in | Date filed |", "|---|---:|---|---|"]
         for n in newest:
             name = n["company"].replace("|", "/").replace("<", "").replace("[", "(").replace("]", ")")
             lines.append(f"| {name} | {n['jobs']:,} | {n['state']} | {n['noticed']} |")

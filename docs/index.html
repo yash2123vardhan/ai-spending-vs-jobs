@@ -40,14 +40,14 @@ footer p{max-width:75ch}
   <dl id="facts"></dl>
   <h2>Newest company layoff notices</h2>
   <p class="muted" id="listBasis"></p>
-  <label><span class="muted">Search company, city or state</span><br><input id="q" type="search" autocomplete="off"></label>
+  <label style="display:block;margin-top:20px"><span class="muted">Search company, city or state</span><br><input id="q" type="search" autocomplete="off"></label>
   <div class="scroll" tabindex="0" role="region" aria-label="Company layoff notices">
-    <table><thead><tr><th>Company</th><th>Jobs</th><th>City</th><th>State</th><th>Filed</th><th>Takes effect</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>Company</th><th>Jobs</th><th>City</th><th>Filed in</th><th>Date filed</th><th>Takes effect</th></tr></thead><tbody id="rows"></tbody></table>
   </div>
   <p class="muted" id="shown" role="status"></p>
   <footer>
     <p id="warn"></p>
-    <p><strong>How the counter works.</strong> Nobody publishes US layoffs as they happen. The counter adds the official months for this year, then keeps counting at the pace of the latest official month. It covers all causes, not only AI, and is corrected when new official data arrives.</p>
+    <p><strong>How the counter works.</strong> Nobody publishes US layoffs as they happen. The counter adds the official months for this year, then keeps counting at the pace of the latest official month. It covers all causes, not only AI, and is corrected when new official data arrives. It is much larger than the AI-cited figure because it includes every layoff, while that figure covers only cuts employers announced publicly.</p>
     <p>Sources: <a href="https://www.bls.gov/jlt/">Bureau of Labor Statistics, JOLTS</a> (monthly, preliminary); <a href="https://data.texas.gov/d/8w53-c4f6">Texas Workforce Commission</a> and <a href="https://ccwd.hecc.oregon.gov/Layoff/WARN">Oregon HECC</a> (company notices, checked daily); <a id="aiSrc" href="https://www.challengergray.com/">Challenger, Gray &amp; Christmas</a> (AI-cited cuts, added by hand). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
     <p id="updated"></p>
   </footer>
