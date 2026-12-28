@@ -175,6 +175,10 @@ def payroll_offset(events: pd.DataFrame, annual: pd.DataFrame, a: Assumptions) -
     df["payroll_saved_bn"] = df["jobs_cut_2026"] * a.loaded_cost_usd / 1e9
     df["capex_2026_bn"] = annual["2026"]
     df["offset_pct"] = 100 * df["payroll_saved_bn"] / df["capex_2026_bn"]
+    # Savings repeat every year but capex is spent once, so also value the savings as if they lasted for ever,
+    # after tax, at the target return.
+    df["lasting_value_bn"] = df["payroll_saved_bn"] * (1 - a.tax_rate) / a.roic
+    df["lasting_offset_pct"] = 100 * df["lasting_value_bn"] / df["capex_2026_bn"]
     return df
 
 
@@ -450,6 +454,8 @@ def write_report(r: dict, a: Assumptions) -> str:
              f"Concentration index (HHI) for 2026: {r['hhi']:.0f}",
              f"## Payroll saved against capex (assumes ${a.loaded_cost_usd:,.0f} per job)",
              r["offset"].round(1).to_markdown(),
+             "`offset_pct` compares one year of savings with one year of capex. `lasting_offset_pct` values the savings as if they "
+             f"lasted for ever, after tax, at a {a.roic:.0%} return. That is generous: savings can fade and severance is left out.",
              "## AI's stated role in ten company layoffs", r["roles"].round(1).to_markdown(),
              "## Revenue hurdle ($bn)", pd.Series(asdict(a), name="assumption").to_markdown(),
              f"AI capex by year: {r['vintages'].round(0).to_dict()}",

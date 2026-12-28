@@ -36,7 +36,8 @@ jobs (Cleveland Fed, Dallas Fed). So the clearer risk so far is not being hired.
    cash capex 65% in 2025. In 2026 Q3 they spent $202bn, and their combined free cash flow was
    negative (-$26bn).
 3. **Layoffs do not pay for the build-out.** At an assumed $300,000 per job, the 2026 cuts at Amazon,
-   Meta, Microsoft and Oracle save 1% to 7% of each company's 2026 capex.
+   Meta, Microsoft and Oracle save 1% to 7% of each company's 2026 capex in a single year. Savings repeat while capex is spent
+   once, so a fairer test values them as if they lasted for ever: 5% at Microsoft, 9% at Meta, 12% at Amazon and 36% at Oracle.
 4. **The base case needs about $518bn of AI revenue a year.** OpenAI and Anthropic together run at about
    $131bn, a quarter of that. The answer ranges from $276bn to $967bn across the grid, and rises to
    about $960bn if the 35% margin is measured before depreciation.

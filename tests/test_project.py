@@ -34,6 +34,14 @@ def test_readme_role_table_matches_the_data(result):
         assert f"| {label} | {row.jobs_cut:,.0f} | {row.share_pct:.0f}% |" in readme
 
 
+def test_lasting_savings_in_readme(result):
+    o = result["offset"]
+    assert o.loc["Oracle", "lasting_value_bn"] == pytest.approx(21000 * 300_000 / 1e9 * 0.82 / 0.15)
+    readme = (an.ROOT / "README.md").read_text(encoding="utf-8")
+    for company in ("Microsoft", "Meta", "Amazon", "Oracle"):
+        assert f"{o.loc[company, 'lasting_offset_pct']:.0f}% at {company}" in readme
+
+
 def test_annual_capex_adds_up(result):
     assert result["annual"].loc["Amazon", "2025"] == pytest.approx(131.8)
     assert result["annual"].loc["Alphabet", "2025"] == pytest.approx(91.4, abs=0.15)
