@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live US layoff counter</title>
+<style>
+:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a6a6a6;--line:#383838;--blue:#6aabf1;--orange:#f0854c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:1.15rem;font-weight:600;margin:0}
+h2{font-size:1.15rem;margin:48px 0 4px}
+a{color:var(--blue)}
+.count{font-size:clamp(2.8rem,11vw,6.5rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:8px 0}
+.muted{color:var(--muted);margin:0;max-width:68ch}
+.tag{color:var(--orange);font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+dt{color:var(--muted);font-size:.9rem}
+dd{margin:0;font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+dd small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+input{width:100%;max-width:340px;margin:16px 0 8px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid #6b6b6b;border-radius:6px}
+input:focus-visible,a:focus-visible,.scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.scroll{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);font-weight:600}
+td:nth-child(2),th:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+td:nth-child(n+4){white-space:nowrap}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer p{max-width:75ch}
+#warn{color:var(--orange)}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">US layoffs this year</h1>
+  <div class="count" id="count" aria-live="off">…</div>
+  <p class="muted" id="basis">Loading the latest data.</p>
+  <dl id="facts"></dl>
+  <h2>Latest company notices in California</h2>
+  <p class="muted" id="caBasis"></p>
+  <label><span class="muted">Search company or county</span><br><input id="q" type="search" autocomplete="off"></label>
+  <div class="scroll" tabindex="0" role="region" aria-label="California layoff notices">
+    <table><thead><tr><th>Company</th><th>Jobs</th><th>County</th><th>Filed</th><th>Takes effect</th><th>Type</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <p class="muted" id="shown" role="status"></p>
+  <footer>
+    <p id="warn"></p>
+    <p><strong>How the counter works.</strong> Nobody publishes US layoffs as they happen. The counter adds the official months for this year, then keeps counting at the pace of the latest official month. It covers all causes, not only AI, and is corrected when new official data arrives.</p>
+    <p>Sources: <a href="https://www.bls.gov/jlt/">Bureau of Labor Statistics, JOLTS</a> (monthly, preliminary); <a href="https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN">California EDD WARN report</a> (updated Tuesdays and Thursdays); <a id="aiSrc" href="https://www.challengergray.com/">Challenger, Gray &amp; Christmas</a> (AI-cited cuts, added by hand). BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</p>
+    <p id="updated"></p>
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => Math.floor(n).toLocaleString("en-US");
+const day = s => s ? new Date(s + "T12:00Z").toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric", timeZone: "UTC"}) : "Not given";
+const month = s => new Date(s + "-15T12:00Z").toLocaleDateString("en-US", {year: "numeric", month: "long", timeZone: "UTC"});
+
+async function load() {
+  // The repository copy is newest; the copy beside this page is the fallback.
+  const user = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
+  const repo = location.pathname.split("/")[1];
+  const urls = ["live_layoffs.json"];
+  if (user && repo) urls.unshift(`https://raw.githubusercontent.com/${user}/${repo}/main/docs/live_layoffs.json`);
+  for (const url of urls) {
+    try { const r = await fetch(url, {cache: "no-cache"}); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  throw new Error("no data");
+}
+
+function fact(label, value, note) {
+  const d = document.createElement("div"), t = document.createElement("dt"), v = document.createElement("dd"), s = document.createElement("small");
+  t.textContent = label; v.textContent = value; s.textContent = note; v.append(s); d.append(t, v); $("facts").append(d);
+}
+
+function startCounter(us) {
+  const months = us.months, latest = us.latest_month, [y, m] = latest.split("-").map(Number);
+  const pace = months[latest] / (new Date(Date.UTC(y, m, 0)).getUTCDate() * 86400e3);
+  const tick = () => {
+    const now = Date.now(), year = new Date(now).getUTCFullYear();
+    let total = 0;
+    for (const k in months) if (k.startsWith(String(year))) total += months[k];
+    const since = Math.max(Date.UTC(y, m, 1), Date.UTC(year, 0, 1));
+    $("title").textContent = `US layoffs so far in ${year}, all causes`;
+    $("count").textContent = fmt(total + pace * Math.max(0, now - since));
+  };
+  tick(); setInterval(tick, 1000);
+  $("basis").innerHTML = '<span class="tag">Estimate.</span> ';
+  $("basis").append(`Official through ${month(latest)}, then projected at that month's pace of about one layoff every ${(1 / pace / 1000).toFixed(1)} seconds.`);
+  fact(`US layoffs in ${month(latest)}`, fmt(months[latest]), "Latest official month");
+}
+
+function showNotices(ca) {
+  $("caBasis").textContent = `Employers must usually give 60 days' notice of a large layoff or closure. ${fmt(ca.total_notices)} notices covering ${fmt(ca.total_jobs)} jobs, ${day(ca.first)} to ${day(ca.last)}.`;
+  const draw = () => {
+    const q = $("q").value.trim().toLowerCase();
+    const hits = ca.notices.filter(n => (n.company + " " + n.county).toLowerCase().includes(q));
+    $("rows").replaceChildren(...hits.map(n => {
+      const tr = document.createElement("tr");
+      for (const c of [n.company, fmt(n.jobs), n.county, day(n.noticed), day(n.effective), n.type]) {
+        const td = document.createElement("td"); td.textContent = c; tr.append(td);
+      }
+      return tr;
+    }));
+    $("shown").textContent = hits.length ? `Showing ${hits.length} of the ${ca.notices.length} newest notices.` : "No matching notices.";
+  };
+  $("q").addEventListener("input", draw); draw();
+}
+
+load().then(d => {
+  if (d.us) startCounter(d.us); else { $("count").textContent = "Unavailable"; $("basis").textContent = "The official monthly data has not loaded yet."; }
+  fact(`US job cuts citing AI in ${d.ai.year}`, fmt(d.ai.count), `Announced through ${month(d.ai.through)}`);
+  $("aiSrc").href = d.ai.source_url;
+  if (d.california) { fact("Jobs in California notices", fmt(d.california.total_jobs), `Since ${day(d.california.first)}`); showNotices(d.california); }
+  else $("caBasis").textContent = "California notices have not loaded yet.";
+  const bad = Object.keys(d.errors || {}).map(k => ({us: "national figures", california: "California notices"})[k]);
+  if (bad.length) $("warn").textContent = `The last update could not refresh the ${bad.join(" or the ")}, so older data is shown.`;
+  $("updated").textContent = `Data last changed ${d.updated.replace("T", " ").replace("Z", " UTC")}.`;
+}).catch(() => { $("count").textContent = "Unavailable"; $("basis").textContent = "The data could not be loaded. Try again in a few minutes."; });
+</script>
+</body>
+</html>

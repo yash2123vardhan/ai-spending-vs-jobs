@@ -1,0 +1,31 @@
+name: Live layoffs
+on:
+  schedule:
+    - cron: "23 2 * * *"   # daily, 02:23 UTC
+  workflow_dispatch:
+  push:
+    paths: [scripts/update_layoffs.py, .github/workflows/live-layoffs.yml]
+permissions:
+  contents: write
+concurrency: data-update
+jobs:
+  update:
+    runs-on: ubuntu-latest   # standard runner: free in public repositories
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python scripts/update_layoffs.py
+      - name: Commit if anything changed
+        run: |
+          git add docs/live_layoffs.json README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update live layoff data"
+          git pull --rebase
+          git push
