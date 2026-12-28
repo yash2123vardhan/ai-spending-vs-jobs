@@ -36,6 +36,16 @@ Concentration index (HHI) for 2026: 1782
 | Microsoft |            4800 |                1.4 |           170   |          0.8 |
 | Oracle    |           21000 |                6.3 |            94.4 |          6.7 |
 
+## AI's stated role in ten company layoffs
+
+| ai_role                     |   announcements |   jobs_cut |   share_pct |
+|:----------------------------|----------------:|-----------:|------------:|
+| AI named as the main reason |               4 |      30600 |        35.4 |
+| AI one of several reasons   |               1 |       4800 |         5.6 |
+| Cut linked to paying for AI |               3 |      21000 |        24.3 |
+| Company gave mixed messages |               1 |      14000 |        16.2 |
+| AI not mentioned            |               1 |      16000 |        18.5 |
+
 ## Revenue hurdle ($bn)
 
 |                   |   assumption |

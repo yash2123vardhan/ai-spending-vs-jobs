@@ -99,20 +99,6 @@ So the number shows **what employers say**, not how many jobs AI has replaced.
 | 2026 Q3 | 18,393 | 14.2% |
 | 2026 October-November | 22,257 | 18.7% |
 
-**What individual companies said**
-
-| Company | Date | Jobs cut | Share of staff | Reason the company gave | This project's reading |
-|---|---|---:|---:|---|---|
-| Amazon | Oct 2025 | 14,000 | about 4% of corporate | Culture; "not even really AI-driven" | Restructuring |
-| Amazon | Jan 2026 | 16,000 | not located | Fewer layers and less bureaucracy | Restructuring |
-| Block | Feb 2026 | 4,000+ | about 40% | What AI tools can now do | AI doing the work |
-| Meta | May 2026 | 8,000 | 10% | To "offset the other investments" | Moving money to capex |
-| Oracle | Jun 2026 | 21,000 | 13% | Adoption of AI in its operations | Mixed |
-| Microsoft | Jul 2026 | 4,800 | 2.1% | AI, among several reasons | Mixed |
-
-Oracle's figure is the fall in headcount over a year, not one announcement. The last column is the author's judgement.
-Sources, finances and four more announcements are in [`data/layoff_events.csv`](data/layoff_events.csv).
-
 **Why the AI count is uncertain**
 
 - Challenger counts *announced* cuts and the reason the *employer* gives. It does not test the reason.
@@ -121,6 +107,41 @@ Sources, finances and four more announcements are in [`data/layoff_events.csv`](
   and the [Yale Budget Lab](https://fortune.com/2026/02/02/ai-labor-market-yale-budget-lab-ai-washing/) found
   little sign of large-scale replacement as of early 2026.
 - It can also be too low: in early 2025 Challenger logged 20,000 cuts under "technological update" and only 75 under AI.
+
+## Company by company: AI's role in the layoffs
+
+No company says how many of its cuts were caused by AI, so this table shows **the part each company gave AI**, next to the
+jobs cut and what it is spending.
+
+| Company | Date | Jobs cut | Share of staff | AI's stated role | What the company said | 2026 capex |
+|---|---|---:|---:|---|---|---:|
+| Oracle | Jun 2026 | 21,000 | 13% | **Main reason** | AI adoption has led to staff reductions | $94bn |
+| Block | Feb 2026 | 4,000+ | about 40% | **Main reason** | AI tools can now do more | |
+| Salesforce | 2025 | 4,000 | | **Main reason** | AI handles more support requests | |
+| Atlassian | Mar 2026 | 1,600 | 10% | **Main reason** | Shift to the "AI era" | |
+| Microsoft | Jul 2026 | 4,800 | 2.1% | **One of several** | AI among other reasons | $170bn |
+| Meta | May 2026 | 8,000 | 10% | **Paying for AI** | To "offset the other investments" | $140bn |
+| Cisco | May 2026 | under 4,000 | about 5% | **Paying for AI** | Investment in AI infrastructure | |
+| Microsoft | Jul 2025 | 9,000 | | **Paying for AI** | Cost control as AI spending rose | $170bn |
+| Amazon | Oct 2025 | 14,000 | about 4% of corporate | **Mixed messages** | AI first, then "culture" | $220bn |
+| Amazon | Jan 2026 | 16,000 | | **Not mentioned** | Fewer layers, less bureaucracy | $220bn |
+
+**Adding up these ten announcements**
+
+| AI's stated role | Jobs cut | Share |
+|---|---:|---:|
+| Main reason | 30,600 | 35% |
+| Paying for AI | 21,000 | 24% |
+| Not mentioned | 16,000 | 19% |
+| Mixed messages | 14,000 | 16% |
+| One of several reasons | 4,800 | 6% |
+
+- **This is a hand-picked list of large cuts, not a sample.** The shares do not describe all layoffs.
+- **"Paying for AI" is not the same as AI doing the work.** The company cut jobs partly to fund spending.
+- Oracle's figure is the fall in headcount over a year, not one announcement.
+- Blank cells were not located, or the company is outside the capex data. Capex is the 2026 outlook for the whole company.
+- Sorting companies into roles is the author's judgement. Sources are in [`data/layoff_events.csv`](data/layoff_events.csv), where the
+  Salesforce, Atlassian and Cisco rows still need checking against an original source.
 
 ## 2. Capital expenditure
 
@@ -219,7 +240,7 @@ edit the CSV files when new reports appear.
 | File | Contents |
 |---|---|
 | `data/ai_layoffs_capex.csv` | Long format, one figure per row: layoffs, capex, cash flow, debt, asset lives, AI revenue |
-| `data/layoff_events.csv` | Company announcements: size, stated reason, financial context |
+| `data/layoff_events.csv` | Company announcements: size, stated reason, AI's role, financial context |
 | `data/workforce_sentiment.csv` | Perceptions and outcomes for employed, unemployed and student groups |
 | `data/live_capex.csv` | Created by the capex updater |
 | `docs/live_layoffs.json` | Live layoff data, refreshed daily |
