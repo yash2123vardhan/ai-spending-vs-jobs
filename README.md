@@ -25,6 +25,19 @@ and whether people's fears match the evidence.
    But in the occupations most exposed to AI, job-finding rates fell about 6 points more than in the
    least exposed.
 
+## Live layoff counter
+
+<!-- LIVE:START -->
+Waiting for the first update.
+<!-- LIVE:END -->
+
+**[Open the live counter](https://yash2123vardhan.github.io/ai-spending-vs-jobs/)** to see it tick and to search company notices.
+
+Nobody publishes US layoffs as they happen, so the running total is an estimate: official months from the Bureau of
+Labor Statistics, then the latest month's pace. Company names come from California, whose notices are updated twice a week.
+Texas is left out because its open data stopped updating in mid-2026.
+Everything runs on free services with no key, account or payment card.
+
 ## 1. Layoffs
 
 | | 2024 | 2025 | Jan-Nov 2026 |
@@ -136,11 +149,11 @@ The notebook needs Jupyter as well (`pip install jupyter`).
 
 ## Live updates
 
-A GitHub Action runs every Monday. It fetches quarterly capex for Microsoft, Alphabet, Amazon, Meta and Oracle
+Layoff data refreshes daily with no setup. A second GitHub Action runs every Monday. It fetches quarterly capex for Microsoft, Alphabet, Amazon, Meta and Oracle
 from the SEC, runs the tests, redraws the charts and commits any change. To switch it on, add a repository secret
 named `SEC_USER_AGENT` with a name and contact email, which the SEC asks for.
 
-**Not automatic:** Challenger's layoff counts, 2026 outlooks, AI run-rates and surveys. They have no free official feed, so
+**Not automatic:** Challenger's counts of cuts citing AI, 2026 outlooks, AI run-rates and surveys. They have no free official feed, so
 edit the CSV files when new reports appear.
 
 ## Data
@@ -150,7 +163,8 @@ edit the CSV files when new reports appear.
 | `data/ai_layoffs_capex.csv` | Long format, one figure per row: layoffs, capex, cash flow, debt, asset lives, AI revenue |
 | `data/layoff_events.csv` | Company announcements: size, stated reason, financial context |
 | `data/workforce_sentiment.csv` | Perceptions and outcomes for employed, unemployed and student groups |
-| `data/live_capex.csv` | Created by the updater |
+| `data/live_capex.csv` | Created by the capex updater |
+| `docs/live_layoffs.json` | Live layoff data, refreshed daily |
 
 Every figure has a source, date and link, plus two labels:
 
@@ -159,7 +173,7 @@ Every figure has a source, date and link, plus two labels:
 - **`source_tier`**: `primary` if it comes from the organisation itself, `secondary` if through another publication.
 
 ```text
-data/  scripts/  notebooks/  output/  tests/  .github/workflows/
+data/  docs/  scripts/  notebooks/  output/  tests/  .github/workflows/
 ```
 
 ## Limitations
