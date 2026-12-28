@@ -29,12 +29,14 @@ Concentration index (HHI) for 2026: 1782
 
 ## Payroll saved against capex (assumes $300,000 per job)
 
-| company   |   jobs_cut_2026 |   payroll_saved_bn |   capex_2026_bn |   offset_pct |
-|:----------|----------------:|-------------------:|----------------:|-------------:|
-| Amazon    |           16000 |                4.8 |           220   |          2.2 |
-| Meta      |            8000 |                2.4 |           140   |          1.7 |
-| Microsoft |            4800 |                1.4 |           170   |          0.8 |
-| Oracle    |           21000 |                6.3 |            94.4 |          6.7 |
+| company   |   jobs_cut_2026 |   payroll_saved_bn |   capex_2026_bn |   offset_pct |   lasting_value_bn |   lasting_offset_pct |
+|:----------|----------------:|-------------------:|----------------:|-------------:|-------------------:|---------------------:|
+| Amazon    |           16000 |                4.8 |           220   |          2.2 |               26.2 |                 11.9 |
+| Meta      |            8000 |                2.4 |           140   |          1.7 |               13.1 |                  9.4 |
+| Microsoft |            4800 |                1.4 |           170   |          0.8 |                7.9 |                  4.6 |
+| Oracle    |           21000 |                6.3 |            94.4 |          6.7 |               34.4 |                 36.5 |
+
+`offset_pct` compares one year of savings with one year of capex. `lasting_offset_pct` values the savings as if they lasted for ever, after tax, at a 15% return. That is generous: savings can fade and severance is left out.
 
 ## AI's stated role in ten company layoffs
 
