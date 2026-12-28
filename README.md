@@ -1,5 +1,7 @@
 # AI spending, layoffs and the revenue it has to earn
 
+[![Tests](https://github.com/yash2123vardhan/ai-spending-vs-jobs/actions/workflows/tests.yml/badge.svg)](https://github.com/yash2123vardhan/ai-spending-vs-jobs/actions/workflows/tests.yml)
+
 Data and a reproducible model covering 2024 to December 2026: what companies spend on AI
 infrastructure, how many job cuts they blame on AI, how much revenue the spending needs,
 and whether people's fears match the evidence.
