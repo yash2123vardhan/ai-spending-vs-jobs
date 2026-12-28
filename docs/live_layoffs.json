@@ -187,6 +187,876 @@
      "effective": null
     }
    ]
+  },
+  "Texas": {
+   "complete": true,
+   "year": 2026,
+   "total_jobs": 18446,
+   "total_notices": 123,
+   "last": "2026-12-08",
+   "notices": [
+    {
+     "company": "Summit BHC Egypt, LLC-Great Oaks Recovery Center",
+     "jobs": 53,
+     "place": "Egypt",
+     "noticed": "2026-12-08",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "ExpressPoint Technology Services, Inc.",
+     "jobs": 27,
+     "place": "El Paso",
+     "noticed": "2026-12-04",
+     "effective": "2027-02-08"
+    },
+    {
+     "company": "CPC Special Logistics West, LLC",
+     "jobs": 153,
+     "place": "Waxahachie",
+     "noticed": "2026-11-23",
+     "effective": "2027-01-30"
+    },
+    {
+     "company": "Interface Security Systems",
+     "jobs": 49,
+     "place": "Plano",
+     "noticed": "2026-11-23",
+     "effective": "2027-01-31"
+    },
+    {
+     "company": "CPC Special Logistics South, LLC",
+     "jobs": 17,
+     "place": "Waxahachie",
+     "noticed": "2026-11-23",
+     "effective": "2027-01-30"
+    },
+    {
+     "company": "KVP Energy Services",
+     "jobs": 47,
+     "place": "Andrews",
+     "noticed": "2026-11-19",
+     "effective": "2026-11-19"
+    },
+    {
+     "company": "Catholic Charities of the Archdiocese of Galveston-Houston (Houston)",
+     "jobs": 380,
+     "place": "Houston",
+     "noticed": "2026-11-17",
+     "effective": "2027-01-12"
+    },
+    {
+     "company": "M&M Manufacturing, Inc.",
+     "jobs": 110,
+     "place": "Garland",
+     "noticed": "2026-11-17",
+     "effective": "2027-02-19"
+    },
+    {
+     "company": "Penske Logistics LLC (El Paso)",
+     "jobs": 110,
+     "place": "El Paso",
+     "noticed": "2026-11-17",
+     "effective": "2027-03-01"
+    },
+    {
+     "company": "Penske Logistics LLC (Laredo)",
+     "jobs": 89,
+     "place": "Laredo",
+     "noticed": "2026-11-17",
+     "effective": "2027-03-01"
+    },
+    {
+     "company": "Family Endeavors, Inc. (“Endeavors”)",
+     "jobs": 153,
+     "place": "San Antonio",
+     "noticed": "2026-11-03",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "MV Transportation, Inc (Corpus Christi)",
+     "jobs": 96,
+     "place": "Corpus Christi",
+     "noticed": "2026-11-03",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "ECAM Technologies Corp",
+     "jobs": 89,
+     "place": "San Antonio",
+     "noticed": "2026-11-03",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "Herzog Transit Services , Inc",
+     "jobs": 84,
+     "place": "Austin",
+     "noticed": "2026-10-27",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "Herzog Contracting Corp",
+     "jobs": 15,
+     "place": "Austin",
+     "noticed": "2026-10-27",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "Herzog Technologies, Inc.",
+     "jobs": 10,
+     "place": "Austin",
+     "noticed": "2026-10-27",
+     "effective": "2026-12-31"
+    },
+    {
+     "company": "Provider Partner Care Management L.P",
+     "jobs": 79,
+     "place": "Fort Worth",
+     "noticed": "2026-10-07",
+     "effective": "2026-12-06"
+    },
+    {
+     "company": "Cayuga Home for Children",
+     "jobs": 18,
+     "place": "Arlington",
+     "noticed": "2026-10-06",
+     "effective": "2027-01-04"
+    },
+    {
+     "company": "Grunt Style, LLC (San Antonio)",
+     "jobs": 19,
+     "place": "San Antonio",
+     "noticed": "2026-10-02",
+     "effective": "2026-11-30"
+    },
+    {
+     "company": "Grunt Style, LLC (El Paso)",
+     "jobs": 9,
+     "place": "El Paso",
+     "noticed": "2026-10-02",
+     "effective": "2026-11-30"
+    },
+    {
+     "company": "Charter Next Generation",
+     "jobs": 56,
+     "place": "Grand Prairie",
+     "noticed": "2026-09-30",
+     "effective": "2026-11-30"
+    },
+    {
+     "company": "Hello Bello Consumer Wellness",
+     "jobs": 67,
+     "place": "Waco",
+     "noticed": "2026-09-28",
+     "effective": "2026-11-27"
+    },
+    {
+     "company": "Arl-La-Tex Financia Services",
+     "jobs": 81,
+     "place": "Plano",
+     "noticed": "2026-09-25",
+     "effective": "2026-11-24"
+    },
+    {
+     "company": "Truist Bank",
+     "jobs": 205,
+     "place": "Arlington",
+     "noticed": "2026-09-15",
+     "effective": "2026-11-30"
+    },
+    {
+     "company": "4XH Logistics LLC",
+     "jobs": 230,
+     "place": "San Antonio",
+     "noticed": "2026-09-11",
+     "effective": "2026-11-06"
+    },
+    {
+     "company": "New Tech Global Staffing",
+     "jobs": 121,
+     "place": "Houston",
+     "noticed": "2026-09-11",
+     "effective": "2026-10-30"
+    },
+    {
+     "company": "Conifer's Health Solutions",
+     "jobs": 1037,
+     "place": "Dallas",
+     "noticed": "2026-09-08",
+     "effective": "2026-11-02"
+    },
+    {
+     "company": "Texas Family Initiative LLC",
+     "jobs": 307,
+     "place": "Dallas",
+     "noticed": "2026-09-08",
+     "effective": "2026-10-31"
+    },
+    {
+     "company": "Eagles Delivery LLC",
+     "jobs": 115,
+     "place": "Roanoke",
+     "noticed": "2026-09-08",
+     "effective": "2026-09-12"
+    },
+    {
+     "company": "Keystone Tower Systems",
+     "jobs": 79,
+     "place": "Pampa",
+     "noticed": "2026-09-04",
+     "effective": "2026-11-02"
+    },
+    {
+     "company": "Louisiana-Pacific",
+     "jobs": 150,
+     "place": "Jasper",
+     "noticed": "2026-09-01",
+     "effective": "2026-10-02"
+    },
+    {
+     "company": "MCD Innovations (2026)",
+     "jobs": 54,
+     "place": "McKinney",
+     "noticed": "2026-08-28",
+     "effective": "2026-09-14"
+    },
+    {
+     "company": "CTI Foods Bean, LLC",
+     "jobs": 66,
+     "place": "Saginaw",
+     "noticed": "2026-08-27",
+     "effective": "2026-11-09"
+    },
+    {
+     "company": "Birchstone Management,LLC",
+     "jobs": 55,
+     "place": "Dallas",
+     "noticed": "2026-08-25",
+     "effective": "2026-10-31"
+    },
+    {
+     "company": "Postal Center International, Inc",
+     "jobs": 164,
+     "place": "San Antonio",
+     "noticed": "2026-08-11",
+     "effective": "2026-08-13"
+    },
+    {
+     "company": "Dylan Logistics LLC (Lewisville)",
+     "jobs": 97,
+     "place": "Lewisville",
+     "noticed": "2026-08-11",
+     "effective": "2026-10-12"
+    },
+    {
+     "company": "Dylan Logistics LLC (Fort Worth)",
+     "jobs": 70,
+     "place": "Fort Worth",
+     "noticed": "2026-08-11",
+     "effective": "2026-10-12"
+    },
+    {
+     "company": "T-Mobile USA, Inc. (Texas Irving Office)",
+     "jobs": 113,
+     "place": "Irving",
+     "noticed": "2026-08-07",
+     "effective": "2026-10-06"
+    },
+    {
+     "company": "Revol Greens Tx, LLC",
+     "jobs": 115,
+     "place": "Temple",
+     "noticed": "2026-08-05",
+     "effective": "2026-10-15"
+    },
+    {
+     "company": "Essendant",
+     "jobs": 136,
+     "place": "Irving",
+     "noticed": "2026-08-04",
+     "effective": "2026-10-03"
+    },
+    {
+     "company": "80 Acres Farms",
+     "jobs": 166,
+     "place": "San Antonio",
+     "noticed": "2026-08-03",
+     "effective": "2026-08-03"
+    },
+    {
+     "company": "A Metropolis Company (Rental Car)",
+     "jobs": 130,
+     "place": "Dallas",
+     "noticed": "2026-07-31",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "A Metropolis Company (Express Parking)",
+     "jobs": 90,
+     "place": "Dallas",
+     "noticed": "2026-07-31",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "A Metropolis Company (Terminal Link)",
+     "jobs": 87,
+     "place": "Dallas",
+     "noticed": "2026-07-31",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "BioTouch Company",
+     "jobs": 59,
+     "place": "Dallas",
+     "noticed": "2026-07-31",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "A Metropolis Company (Main Building)",
+     "jobs": 6,
+     "place": "Dallas",
+     "noticed": "2026-07-31",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "Temco Logistics",
+     "jobs": 71,
+     "place": "Dallas",
+     "noticed": "2026-07-22",
+     "effective": "2026-09-26"
+    },
+    {
+     "company": "Showcase Window and Door",
+     "jobs": 61,
+     "place": "Missouri City",
+     "noticed": "2026-07-21",
+     "effective": "2026-09-21"
+    },
+    {
+     "company": "International Paper- (Carrollton)",
+     "jobs": 58,
+     "place": "Carrollton",
+     "noticed": "2026-07-16",
+     "effective": "2026-09-14"
+    },
+    {
+     "company": "Fifth Third Bank",
+     "jobs": 115,
+     "place": "Frisco",
+     "noticed": "2026-07-10",
+     "effective": "2026-09-11"
+    },
+    {
+     "company": "Charter Communications,LLC",
+     "jobs": 112,
+     "place": "Austin",
+     "noticed": "2026-07-08",
+     "effective": "2026-09-08"
+    },
+    {
+     "company": "ZeniMax MEDIA INC. (Richardson, Texas)",
+     "jobs": 136,
+     "place": "Richardson",
+     "noticed": "2026-07-06",
+     "effective": "2026-09-04"
+    },
+    {
+     "company": "ZeniMax MEDIA INC. (Austin) Bethesda Game Studios",
+     "jobs": 22,
+     "place": "Austin",
+     "noticed": "2026-07-06",
+     "effective": "2026-09-04"
+    },
+    {
+     "company": "Baker Hughes Company",
+     "jobs": 174,
+     "place": "Houston",
+     "noticed": "2026-07-01",
+     "effective": "2026-07-01"
+    },
+    {
+     "company": "JPMorgan Chase & Co.",
+     "jobs": 244,
+     "place": "Plano",
+     "noticed": "2026-06-23",
+     "effective": "2026-08-21"
+    },
+    {
+     "company": "KUEHNE + NAGEL (KN) 2026",
+     "jobs": 90,
+     "place": "Lewisville",
+     "noticed": "2026-06-16",
+     "effective": "2026-06-29"
+    },
+    {
+     "company": "Fortrex (John Soules Foods, Inc.)",
+     "jobs": 85,
+     "place": "Tyler",
+     "noticed": "2026-06-12",
+     "effective": "2026-06-26"
+    },
+    {
+     "company": "First Student (DeSoto I.S.D.)",
+     "jobs": 74,
+     "place": "De Soto",
+     "noticed": "2026-06-12",
+     "effective": "2026-06-30"
+    },
+    {
+     "company": "SAKS GLOBAL (Neiman Marcus)",
+     "jobs": 67,
+     "place": "Dallas",
+     "noticed": "2026-06-12",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "Remington Lodging and Hospitality, LLC (Hilton Houston NASA Clear Lake)",
+     "jobs": 65,
+     "place": "Houston",
+     "noticed": "2026-06-09",
+     "effective": "2026-07-31"
+    },
+    {
+     "company": "El Paso Independent School District",
+     "jobs": 250,
+     "place": "El Paso",
+     "noticed": "2026-06-08",
+     "effective": "2026-06-19"
+    },
+    {
+     "company": "Alan Ritchey Incorporated",
+     "jobs": 232,
+     "place": "Irving",
+     "noticed": "2026-06-08",
+     "effective": "2026-09-14"
+    },
+    {
+     "company": "MW Components (Matthew Warren Inc's USA Fastner Facility)",
+     "jobs": 53,
+     "place": "Houston",
+     "noticed": "2026-06-04",
+     "effective": "2026-08-10"
+    },
+    {
+     "company": "Toshiba International Corporation",
+     "jobs": 67,
+     "place": "Houston",
+     "noticed": "2026-05-29",
+     "effective": "2026-09-30"
+    },
+    {
+     "company": "Auzmet Architectural, LLC",
+     "jobs": 152,
+     "place": "Dallas",
+     "noticed": "2026-05-19",
+     "effective": "2026-05-19"
+    },
+    {
+     "company": "Compass Group USA, Inc. (d/b/a Chartwell's Higher Education (Texas Southern Univ.)",
+     "jobs": 88,
+     "place": "Houston",
+     "noticed": "2026-05-14",
+     "effective": "2026-06-12"
+    },
+    {
+     "company": "Spirit Airlines (IAH) May 2026",
+     "jobs": 515,
+     "place": "Houston",
+     "noticed": "2026-05-02",
+     "effective": "2026-05-02"
+    },
+    {
+     "company": "Spirit Airlines (DFW) May 2026",
+     "jobs": 444,
+     "place": "Dallas",
+     "noticed": "2026-05-02",
+     "effective": "2026-05-02"
+    },
+    {
+     "company": "Amcor Rigid Packaging USA, LLC",
+     "jobs": 56,
+     "place": "Fort Worth",
+     "noticed": "2026-05-01",
+     "effective": "2026-07-02"
+    },
+    {
+     "company": "Sodexo (SDH Services East, LLC) Fort Worth Independent School District",
+     "jobs": 291,
+     "place": "Fort Worth",
+     "noticed": "2026-04-30",
+     "effective": "2026-06-30"
+    },
+    {
+     "company": "Laurel Ridge Treatment Center (Laurel Ridge)",
+     "jobs": 648,
+     "place": "San Antonio",
+     "noticed": "2026-04-27",
+     "effective": "2026-06-26"
+    },
+    {
+     "company": "FreshRealm, Inc.",
+     "jobs": 176,
+     "place": "Lancaster",
+     "noticed": "2026-04-27",
+     "effective": "2026-06-27"
+    },
+    {
+     "company": "Republic National Distributing Company, LLC (Reyes Holdings, L.L.C) Grand Prairie",
+     "jobs": 689,
+     "place": "Grand Prairie",
+     "noticed": "2026-04-23",
+     "effective": "2026-06-21"
+    },
+    {
+     "company": "Republic National Distributing Company, LLC (Reyes Holdings, L.L.C) Houston",
+     "jobs": 588,
+     "place": "Houston",
+     "noticed": "2026-04-23",
+     "effective": "2026-06-21"
+    },
+    {
+     "company": "Republic National Distributing Company, LLC (Reyes Holdings, L.L.C) San Antonio",
+     "jobs": 372,
+     "place": "Schertz",
+     "noticed": "2026-04-23",
+     "effective": "2026-06-21"
+    },
+    {
+     "company": "Republic National Distributing Company, LLC (Reyes Holdings, L.L.C) Austin",
+     "jobs": 164,
+     "place": "Austin",
+     "noticed": "2026-04-23",
+     "effective": "2026-06-21"
+    },
+    {
+     "company": "Republic National Distributing Company, LLC (Reyes Holdings, L.L.C) Corpus Christie",
+     "jobs": 90,
+     "place": "Corpus Ch",
+     "noticed": "2026-04-23",
+     "effective": "2026-06-21"
+    },
+    {
+     "company": "National Safety Apparel, LLC",
+     "jobs": 50,
+     "place": "San Antonio",
+     "noticed": "2026-04-23",
+     "effective": "2026-06-30"
+    },
+    {
+     "company": "Southern Mail Service, Inc.",
+     "jobs": 50,
+     "place": "Houston",
+     "noticed": "2026-04-21",
+     "effective": "2026-05-15"
+    },
+    {
+     "company": "Saddle Creek Corporation",
+     "jobs": 168,
+     "place": "New Caney",
+     "noticed": "2026-04-15",
+     "effective": "2026-06-11"
+    },
+    {
+     "company": "T-Mobile USA, Inc.",
+     "jobs": 74,
+     "place": "Austin",
+     "noticed": "2026-04-14",
+     "effective": "2026-06-08"
+    },
+    {
+     "company": "Ampac Mobile Holdings, LLC (ProAmpac)",
+     "jobs": 52,
+     "place": "Grand Prairie",
+     "noticed": "2026-04-08",
+     "effective": "2026-06-07"
+    },
+    {
+     "company": "Sodexo (SDH Services East, LLC) HCA Clear Lake",
+     "jobs": 86,
+     "place": "Webster",
+     "noticed": "2026-04-06",
+     "effective": "2026-06-13"
+    },
+    {
+     "company": "Sodexo (SDH Services East, LLC) HCA Kingwood",
+     "jobs": 81,
+     "place": "Kingwood",
+     "noticed": "2026-04-06",
+     "effective": "2026-06-13"
+    },
+    {
+     "company": "Sodexo (SDH Services East, LLC) HCA Women's Hospital of Texas",
+     "jobs": 66,
+     "place": "Houston",
+     "noticed": "2026-04-06",
+     "effective": "2026-06-13"
+    },
+    {
+     "company": "Sodexo (SDH Services East, LLC) HCA Southeast Texas Medical Center",
+     "jobs": 63,
+     "place": "Pasadena",
+     "noticed": "2026-04-06",
+     "effective": "2026-06-13"
+    },
+    {
+     "company": "DSV Contract Logistics (3PL Logistics Facility)",
+     "jobs": 391,
+     "place": "Wilmer",
+     "noticed": "2026-04-02",
+     "effective": "2026-04-30"
+    },
+    {
+     "company": "Compass Group USA, Inc. (d/b/a Chartwell's Higher Education (Texas State University)",
+     "jobs": 183,
+     "place": "San Marcos",
+     "noticed": "2026-03-31",
+     "effective": "2026-05-31"
+    },
+    {
+     "company": "Hyatt Regency (South Congress Hotel)",
+     "jobs": 126,
+     "place": "Austin",
+     "noticed": "2026-03-31",
+     "effective": "2026-05-31"
+    },
+    {
+     "company": "Tempus Holding INC. d/b/a The Lodge Card Club",
+     "jobs": 144,
+     "place": "Round Rock",
+     "noticed": "2026-03-26",
+     "effective": "2026-03-24"
+    },
+    {
+     "company": "Endeavors Eagle Lake Children's Center (Eagle Lake)",
+     "jobs": 88,
+     "place": "Eagle Lake",
+     "noticed": "2026-03-26",
+     "effective": "2026-03-24"
+    },
+    {
+     "company": "CPLC Texas, Inc. (Magnolia ORR Site)",
+     "jobs": 56,
+     "place": "Los Fresnos",
+     "noticed": "2026-03-26",
+     "effective": "2026-03-31"
+    },
+    {
+     "company": "Albertsons #106 (Euless)",
+     "jobs": 82,
+     "place": "Euless",
+     "noticed": "2026-03-25",
+     "effective": "2026-04-25"
+    },
+    {
+     "company": "Albertsons #4286 (W. Freeway)",
+     "jobs": 56,
+     "place": "Fort Worth",
+     "noticed": "2026-03-25",
+     "effective": "2026-04-25"
+    },
+    {
+     "company": "Saks & Company LLC (Saks Fifth Avenue - San Antonio)",
+     "jobs": 71,
+     "place": "San Antonio",
+     "noticed": "2026-03-06",
+     "effective": "2026-05-06"
+    },
+    {
+     "company": "Ashley Furniture Industries (Mesquite)",
+     "jobs": 266,
+     "place": "Mesquite",
+     "noticed": "2026-03-05",
+     "effective": "2026-05-07"
+    },
+    {
+     "company": "First Brands Group, LLC(Billy Mitchell)",
+     "jobs": 345,
+     "place": "Brownsville",
+     "noticed": "2026-03-04",
+     "effective": "2026-04-30"
+    },
+    {
+     "company": "First Brands Group, LLC. (Titan Dist. Center)",
+     "jobs": 183,
+     "place": "Brownsville",
+     "noticed": "2026-03-04",
+     "effective": "2026-04-30"
+    },
+    {
+     "company": "First Brands Group LLC. (ASC Facility)",
+     "jobs": 43,
+     "place": "Brownsville",
+     "noticed": "2026-03-04",
+     "effective": "2026-04-30"
+    },
+    {
+     "company": "Campbell Soup Supply Company, LLC",
+     "jobs": 205,
+     "place": "Paris",
+     "noticed": "2026-03-03",
+     "effective": "2026-05-01"
+    },
+    {
+     "company": "Stockyards Hotel and H3 Ranch",
+     "jobs": 120,
+     "place": "Fort Worth",
+     "noticed": "2026-02-19",
+     "effective": "2026-04-06"
+    },
+    {
+     "company": "Bluum USA Inc.",
+     "jobs": 60,
+     "place": "Irving",
+     "noticed": "2026-02-19",
+     "effective": "2026-04-20"
+    },
+    {
+     "company": "Main Street Sports Group, LLC.",
+     "jobs": 18,
+     "place": "The Woodlands",
+     "noticed": "2026-02-19",
+     "effective": "2026-04-14"
+    },
+    {
+     "company": "Walgreens (Greens Rd.)",
+     "jobs": 159,
+     "place": "Houston",
+     "noticed": "2026-02-18",
+     "effective": "2026-06-01"
+    },
+    {
+     "company": "Comerica Bank(Frisco Star Tower Facility)",
+     "jobs": 54,
+     "place": "Frisco",
+     "noticed": "2026-02-11",
+     "effective": "2026-04-24"
+    },
+    {
+     "company": "Randalls #3067",
+     "jobs": 94,
+     "place": "Houston",
+     "noticed": "2026-02-09",
+     "effective": "2026-04-18"
+    },
+    {
+     "company": "HGS Solutions",
+     "jobs": 92,
+     "place": "El Paso",
+     "noticed": "2026-02-04",
+     "effective": "2026-03-31"
+    },
+    {
+     "company": "First Brands Group, LLC",
+     "jobs": 87,
+     "place": "Arlington",
+     "noticed": "2026-02-04",
+     "effective": "2026-01-26"
+    },
+    {
+     "company": "Empower Clinic Services, LLC",
+     "jobs": 57,
+     "place": "Houston",
+     "noticed": "2026-02-04",
+     "effective": "2026-02-04"
+    },
+    {
+     "company": "Expedia Group Inc. (Austin)",
+     "jobs": 100,
+     "place": "Austin",
+     "noticed": "2026-02-03",
+     "effective": "2026-04-01"
+    },
+    {
+     "company": "Janus International Group",
+     "jobs": 113,
+     "place": "Houston",
+     "noticed": "2026-02-02",
+     "effective": "2026-04-03"
+    },
+    {
+     "company": "Helpful Hands Inc. Joint Base San Antonio-Lackland",
+     "jobs": 96,
+     "place": "San Antonio",
+     "noticed": "2026-02-02",
+     "effective": "2026-03-31"
+    },
+    {
+     "company": "Compass Connections",
+     "jobs": 148,
+     "place": "Harlingen",
+     "noticed": "2026-01-29",
+     "effective": "2026-03-29"
+    },
+    {
+     "company": "Cardone Industries-Arlington",
+     "jobs": 87,
+     "place": "Arlington",
+     "noticed": "2026-01-28",
+     "effective": "2026-01-26"
+    },
+    {
+     "company": "Fresenius USA Manufacturing",
+     "jobs": 67,
+     "place": "Coppell",
+     "noticed": "2026-01-28",
+     "effective": "2026-04-10"
+    },
+    {
+     "company": "Cardone Industries-Harlingen",
+     "jobs": 41,
+     "place": "Harlingen",
+     "noticed": "2026-01-28",
+     "effective": "2026-01-26"
+    },
+    {
+     "company": "Power Plug Inc. (Houston Manufacturing Company)",
+     "jobs": 74,
+     "place": "Houston",
+     "noticed": "2026-01-23",
+     "effective": "2026-01-23"
+    },
+    {
+     "company": "Future Proof Brands LLC (Austin)",
+     "jobs": 158,
+     "place": "Austin",
+     "noticed": "2026-01-21",
+     "effective": "2026-02-21"
+    },
+    {
+     "company": "Tyson Foods, Inc (Amarillo B-Shift Operations) Updated",
+     "jobs": 1761,
+     "place": "Amarillo",
+     "noticed": "2026-01-20",
+     "effective": "2026-02-24"
+    },
+    {
+     "company": "Francesca's (Houston)",
+     "jobs": 202,
+     "place": "Houston",
+     "noticed": "2026-01-14",
+     "effective": "2026-01-08"
+    },
+    {
+     "company": "Congo, LLC (Updated March 2026)",
+     "jobs": 31,
+     "place": "Lewisville",
+     "noticed": "2026-01-09",
+     "effective": "2026-03-13"
+    },
+    {
+     "company": "ComericA Frisco Star Tower Facility",
+     "jobs": 184,
+     "place": "Frisco",
+     "noticed": "2026-01-07",
+     "effective": "2026-03-13"
+    },
+    {
+     "company": "Tessera Therapeutics",
+     "jobs": 2,
+     "place": "Friendswood",
+     "noticed": "2026-01-07",
+     "effective": "2026-03-08"
+    }
+   ]
   }
  },
  "ai": {
@@ -195,8 +1065,6 @@
   "through": "2026-11",
   "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
  },
- "errors": {
-  "Texas": "ValueError: no 2026 file found; links seen: []"
- },
- "updated": "2026-12-28T05:28Z"
+ "errors": {},
+ "updated": "2026-12-28T05:30Z"
 }
