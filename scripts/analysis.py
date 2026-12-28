@@ -24,6 +24,9 @@ DATA, OUT = ROOT / "data", ROOT / "output"
 STATUSES = {"REPORTED", "DERIVED", "[EST]", "[VERIFY]"}
 FLAGS = {"justified", "partly_justified", "overstated", "overstated_near_term",
          "misaligned", "context"}
+AI_ROLES = {"main_reason": "AI named as the main reason", "one_of_several": "AI one of several reasons",
+            "paying_for_ai": "Cut linked to paying for AI", "disputed": "Company gave mixed messages",
+            "not_cited": "AI not mentioned"}
 BIG_FOUR = ["Microsoft", "Alphabet", "Amazon", "Meta"]
 BIG_FIVE = BIG_FOUR + ["Oracle"]
 XAI = "xAI (SpaceX AI segment)"
@@ -76,6 +79,8 @@ def validate(main: pd.DataFrame, events: pd.DataFrame, sent: pd.DataFrame) -> li
         errors.append("sentiment: duplicate metric_key")
     if set(sent["perception_vs_reality_flag"]) - FLAGS:
         errors.append("sentiment: unknown perception flag")
+    if set(events["ai_role"]) - set(AI_ROLES):
+        errors.append("events: unknown ai_role")
 
     get = lambda metric, period: lookup(main, "US employers", metric, period)
     for year in ("2024", "2025"):
@@ -153,6 +158,14 @@ def concentration(annual: pd.DataFrame) -> tuple[pd.Series, float]:
     """2026 shares and the Herfindahl-Hirschman index (0 to 10,000)."""
     share = (annual["2026"] / annual["2026"].sum() * 100).sort_values(ascending=False)
     return share, float((share ** 2).sum())
+
+
+def ai_role_totals(events: pd.DataFrame) -> pd.DataFrame:
+    """Jobs cut in the listed announcements, by the part the company gave AI."""
+    g = events.groupby("ai_role")["headcount_cut"].agg(announcements="count", jobs_cut="sum")
+    g = g.reindex(AI_ROLES).rename(index=AI_ROLES)
+    g["share_pct"] = 100 * g["jobs_cut"] / g["jobs_cut"].sum()
+    return g
 
 
 def payroll_offset(events: pd.DataFrame, annual: pd.DataFrame, a: Assumptions) -> pd.DataFrame:
@@ -422,6 +435,7 @@ def run(a: Assumptions = ASSUMPTIONS) -> dict:
     return dict(main=main, events=events, sent=sent, warnings=warnings, annual=annual, vintages=vint,
                 capital=cap, required=req, grid=grid, floor=floor, share=share, hhi=hhi,
                 layoffs=layoffs_summary(main), offset=payroll_offset(events, annual, a),
+                roles=ai_role_totals(events),
                 life=life_sensitivity(vint, a), actual=actual_revenue(main), gaps=perception_gaps(sent))
 
 
@@ -436,6 +450,7 @@ def write_report(r: dict, a: Assumptions) -> str:
              f"Concentration index (HHI) for 2026: {r['hhi']:.0f}",
              f"## Payroll saved against capex (assumes ${a.loaded_cost_usd:,.0f} per job)",
              r["offset"].round(1).to_markdown(),
+             "## AI's stated role in ten company layoffs", r["roles"].round(1).to_markdown(),
              "## Revenue hurdle ($bn)", pd.Series(asdict(a), name="assumption").to_markdown(),
              f"AI capex by year: {r['vintages'].round(0).to_dict()}",
              f"Gross capital {r['capital']['gross']:.0f}, net {r['capital']['net']:.0f}, "

@@ -1,27 +1,19 @@
-import io
 import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import openpyxl
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import update_layoffs as ul
 
 
-def workbook():
-    """Made-up companies in the Texas layout."""
-    b = openpyxl.Workbook()
-    d = b.active
-    d.append(["NOTICE_DATE", "JOB_SITE_NAME", "COUNTY_NAME", "WDA_NAME", "TOTAL_LAYOFF_NUMBER", "LayOff_Date", "WFDD_RECEIVED_DATE", "CITY_NAME"])
-    for i in range(5):
-        d.append([datetime(2026, 7, 1 + i), f"Test  Co {i}", "Travis", "x", 10 * i + 2, "09/01/2026", None, "Austin"])
-    d.append([None, "Total", None, None, 110, None, None, None])
-    out = io.BytesIO()
-    b.save(out)
-    return out.getvalue()
+def texas_rows():
+    """Made-up companies in the Texas open-data layout."""
+    return json.dumps([{"notice_date": f"2026-07-0{1 + i}T00:00:00.000", "job_site_name": f"Test  Co {i}", "county_name": "Travis",
+                        "total_layoff_number": str(10 * i + 2), "layoff_date": "2026-09-01T00:00:00.000", "city_name": "Austin"}
+                       for i in range(5)] + [{"job_site_name": "No date or count"}]).encode()
 
 
 def bls(*rows):
@@ -30,14 +22,13 @@ def bls(*rows):
 
 
 def test_texas_is_parsed_newest_first():
-    n = ul.parse_texas(workbook())
+    n = ul.parse_texas(texas_rows())
     assert len(n) == 5
     assert n[0] == {"company": "Test Co 4", "jobs": 42, "place": "Austin", "noticed": "2026-07-05", "effective": "2026-09-01"}
 
 
-def test_texas_uses_last_year_until_the_new_file_has_data(monkeypatch):
-    page = b'<a href="/files/warn-act-listings-2026.xlsx">2026</a>'
-    monkeypatch.setattr(ul, "download", lambda url: page if url == ul.TEXAS_URL else workbook())
+def test_texas_uses_last_year_until_january_has_data(monkeypatch):
+    monkeypatch.setattr(ul, "download", lambda url: texas_rows())
     assert ul.state_record(ul.texas(2027))["year"] == 2026
 
 

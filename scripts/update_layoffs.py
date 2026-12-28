@@ -5,31 +5,28 @@
 
 The sources are free and need no key or account:
 - US layoffs, monthly: Bureau of Labor Statistics public API, version 1 (JOLTS)
-- Named company notices: Texas Workforce Commission files and Oregon's WARN list
+- Named company notices: Texas open-data portal and Oregon's WARN list
 
 If a source fails, its last good data is kept and the error is recorded.
 The files change only when the data does.
 """
 from __future__ import annotations
 
-import io
 import json
 import re
 import urllib.request
 from calendar import monthrange
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
 
-import openpyxl
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "live_layoffs.json"
 README = ROOT / "README.md"
 BLS_URL = "https://api.bls.gov/publicAPI/v1/timeseries/data/JTS000000000000000LDL"
-TEXAS_URL = "https://www.twc.texas.gov/data-reports/warn-notice"
+TEXAS_URL = "https://data.texas.gov/resource/8w53-c4f6.json?$limit=50000"
 OREGON_URL = "https://ccwd.hecc.oregon.gov/Layoff/WARN"
 AGENT = "ai-spending-vs-jobs layoff tracker (open-source research project)"
 KEEP = 250  # newest notices to publish per state
@@ -59,8 +56,8 @@ def parse_jolts(raw: bytes) -> dict:
 
 
 def _day(value) -> str | None:
-    if isinstance(value, (datetime, date)):
-        return value.strftime("%Y-%m-%d")
+    if m := re.match(r"\d{4}-\d\d-\d\d", str(value or "")):
+        return m[0]
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", str(value or ""))
     return f"{m[3]}-{int(m[1]):02d}-{int(m[2]):02d}" if m else None
 
@@ -116,23 +113,21 @@ def read_notices(rows: list[list], want: dict[str, tuple]) -> list[dict]:
 
 
 def texas(year: int) -> dict:
-    """This year's Texas file, or last year's until the new one has data."""
-    links = Page(download(TEXAS_URL).decode("utf-8", "replace")).links
-    error = None
+    """This year's Texas notices, or last year's until January has enough."""
+    notices = parse_texas(download(TEXAS_URL))
     for y in (year, year - 1):
-        for link in (l for l in links if str(y) in l and re.search(r"\.xlsx?($|\?)", l)):
-            try:
-                return {"complete": True, "year": y, "notices": parse_texas(download(urljoin(TEXAS_URL, link)))}
-            except ValueError as exc:
-                error = error or exc
-    raise ValueError(error or f"no {year} file found; links seen: {[l for l in links if 'warn' in l.lower()][:4]}")
+        found = [n for n in notices if n["noticed"].startswith(str(y))]
+        if len(found) >= 5:
+            return {"complete": True, "year": y, "notices": found}
+    raise ValueError(f"no recent notices; newest is {notices[0]['noticed']}")
 
 
 def parse_texas(raw: bytes) -> list[dict]:
-    book = openpyxl.load_workbook(io.BytesIO(raw), data_only=True)
-    rows = [list(r) for r in book.worksheets[0].iter_rows(values_only=True)]
-    return read_notices(rows, {"company": ("job site", "company", "employer"), "jobs": ("total layoff", "number"),
-                               "place": ("city",), "noticed": ("notice date",), "effective": ("layoff date", "lay off date")})
+    records = json.loads(raw)
+    keys = sorted({k for r in records for k in r})
+    return read_notices([keys] + [[r.get(k) for k in keys] for r in records],
+                        {"company": ("job site", "company", "employer"), "jobs": ("total layoff",),
+                         "place": ("city",), "noticed": ("notice date",), "effective": ("layoff date",)})
 
 
 def oregon(year: int) -> dict:
