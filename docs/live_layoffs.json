@@ -42,7 +42,7 @@
   "Oregon": {
    "complete": false,
    "year": 2026,
-   "total_jobs": 1916,
+   "total_jobs": 1885,
    "total_notices": 20,
    "last": "2026-12-08",
    "notices": [
@@ -76,7 +76,7 @@
     },
     {
      "company": "Morrison Child and Family Services",
-     "jobs": 73,
+     "jobs": 42,
      "place": "Portland",
      "noticed": "2026-10-30",
      "effective": null
@@ -1066,5 +1066,5 @@
   "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
  },
  "errors": {},
- "updated": "2026-12-28T05:30Z"
+ "updated": "2026-12-30T23:38Z"
 }

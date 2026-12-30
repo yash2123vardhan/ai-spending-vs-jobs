@@ -56,7 +56,7 @@ exposed jobs before and after ChatGPT, but other shocks came at the same time.
 <!-- LIVE:START -->
 | Live count | People | Data through |
 |---|---:|---|
-| US layoffs in 2026, all causes *(estimate)* | about 20,060,000 | Oct 2026 official, then projected |
+| US layoffs in 2026, all causes *(estimate)* | about 20,200,000 | Oct 2026 official, then projected |
 | US layoffs in the latest official month | 1,567,000 | Oct 2026 |
 | US job cuts where the employer cited AI, 2026 | 142,393 | Nov 2026 |
 | Jobs in Texas layoff notices filed in 2026 | 18,446 | 2026-12-08 |
@@ -76,7 +76,7 @@ exposed jobs before and after ChatGPT, but other shocks came at the same time.
 | CPC Special Logistics South, LLC | 17 | Texas | 2026-11-23 |
 | KVP Energy Services | 47 | Texas | 2026-11-19 |
 
-Updated 2026-12-28.
+Updated 2026-12-30.
 <!-- LIVE:END -->
 
 **[Open the live counter](https://yash2123vardhan.notion.site/portfolio)** on Yash's portfolio to see it tick and to search company notices.
