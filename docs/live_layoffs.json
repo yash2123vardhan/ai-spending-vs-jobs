@@ -41,7 +41,7 @@
  "states": {
   "Oregon": {
    "complete": false,
-   "year": 2026,
+   "year": 2027,
    "total_jobs": 1885,
    "total_notices": 20,
    "last": "2026-12-08",
@@ -1066,5 +1066,5 @@
   "source_url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
  },
  "errors": {},
- "updated": "2026-12-30T23:38Z"
+ "updated": "2027-01-01T01:57Z"
 }
